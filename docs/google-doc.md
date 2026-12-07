@@ -2,12 +2,19 @@
 
 The public Google Doc is just `docs/methodology.md`. Nothing needs to be rewritten.
 
-## Create it
+## Create it (fastest, keeps formatting)
 
-1. Open <https://docs.new>.
-2. Title: **Coldstart — Methodology**.
-3. Paste `docs/methodology.md` from the title to the final line.
-4. Keep these nine headings as **Heading 1**, in this exact order:
+1. Double-click `docs/methodology-google-doc.html`. It opens in your browser, already styled.
+2. Select all (`Ctrl+A`), copy (`Ctrl+C`).
+3. Open <https://docs.new>, title it **Coldstart — Methodology**, and paste (`Ctrl+V`).
+4. Google Docs keeps the headings, bold text, tables, and code blocks.
+5. Replace the hosted-demo placeholder at the top with the Vercel URL.
+6. Insert 2–3 screenshots from `screenshots/`: dashboard, compose, data health.
+7. **Share → Anyone with the link → Viewer → Copy link.**
+8. Open the link in a private window to confirm it is public.
+
+If you prefer plain text, paste `docs/methodology.md` instead and set the nine headings below
+as **Heading 1**, in this exact order:
    1. Approach
    2. Data sourcing
    3. Email-finding method

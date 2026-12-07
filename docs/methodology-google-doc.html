@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Coldstart — Methodology</title>
+<style>
+  :root { color-scheme: light; }
+  body { max-width: 760px; margin: 48px auto; padding: 0 32px; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1c1b18; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 24px; }
+  h2 { font-size: 24px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid #e7e2d8; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { color: #33312c; }
+  blockquote { margin: 20px 0; padding: 12px 18px; background: #f7f3e9; border-left: 3px solid #c99a2e; }
+  code { background: #f2efe8; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1c2b24; color: #f4f1e8; padding: 16px; border-radius: 10px; overflow-x: auto; }
+  pre code { background: none; color: inherit; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e7e2d8; }
+  th { background: #f7f3e9; }
+  a { color: #285c45; }
+  hr { display: none; }
+</style>
+</head>
+<body>
+<h1>Coldstart — Methodology</h1>
+<p><strong>A cold-emailing tool for the Indian startup ecosystem</strong>
+Built by Krish Aggarwal · <a href="https://github.com/powerxranger/coldstart">GitHub</a> · <a href="https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart">One-click deploy</a></p>
+<blockquote>
+<p><strong>Hosted demo:</strong> deploy this repo with the one-click Vercel import (no keys required), then
+paste the resulting URL here. The local demo is identical. This document is the source text
+for the public Google Doc.</p>
+<p>Numbers below are measured from the seeded graph on 7 December 2026. Vendor prices are public
+list prices read in December 2026, before tax, and are cited only to explain the cost model.</p>
+</blockquote>
+<hr>
+<h2>Approach</h2>
+<p>The brief looks like a cold-emailing tool. The hard part is not sending email; it is earning
+the right to send one. Mapped&#39;s workflow makes that clear: add your background, rank people by
+what you share, show each person&#39;s profile, draft a short email around a real connection, then
+track what happened. I kept that spine and changed the substance for Indian startups.</p>
+<p><strong>What I built.</strong> Coldstart turns a CV into a reviewed profile, ranks a curated set of Indian
+startup founders, explains why each person is relevant, drafts a 90–130-word email around one
+grounded connection, and tracks outreach. Sending is test-only: the deployed app can send to
+the user&#39;s own address, never to a founder.</p>
+<p><strong>The problem as I understood it.</strong> An early-career builder does not need another database of
+200 million contacts. They need a small, trustworthy answer to three questions: Who is worth
+writing to? Why me? What do I say that is true? Most tools optimise volume. The bottleneck is
+relevance and trust.</p>
+<p><strong>How I went from a minimal brief to a product.</strong> Four decisions shaped the build:</p>
+<ol>
+<li><strong>Database-first, not scraper-first.</strong> A small, sourced, explainable graph beats a big
+scraped list. Every startup and founder row has a source URL and a last-verified date.
+Missing data is shown as missing.</li>
+<li><strong>One true connection, not an AI essay.</strong> The email is mostly a fixed template. The model
+may rewrite only one sentence, anchored to a specific shared fact. The rest is filled from
+structured data. This is how I kept the emails true.</li>
+<li><strong>Deterministic core, AI where it earns its place.</strong> Parsing, ranking, templating, sending,
+and tracking work without an LLM. The model improves extraction and phrasing; it is not a
+single point of failure.</li>
+<li><strong>Test-safe by construction.</strong> The send route has a hard allowlist. The UI says &quot;test send&quot;
+everywhere. No real founder can be emailed from the deployed app.</li>
+</ol>
+<p><strong>What I cut.</strong> Auth and teams, inbox sync, sequences and follow-ups, bulk sending, LinkedIn
+scraping, and a large database. I would rather ship the whole loop on a small real sample than
+fake scale. The brief says a working approach on a real sample matters more than a big
+database; I took that literally.</p>
+<p><strong>What &quot;working&quot; means here.</strong> A reviewer can open the hosted app, explore a preloaded demo,
+open a founder, read the reasoning, edit a draft, send a test to their own inbox, see the event
+in the tracker, and inspect the data and send guard — without creating an account, adding a
+key, or emailing a founder.</p>
+<hr>
+<h2>Data sourcing</h2>
+<p>I sourced the sample from public pages: company websites (about, team, careers, contact),
+Wikipedia company entries, Inc42, YourStory, Entrackr, founder interviews, accelerator
+portfolios (Antler, 100X.VC, Blume, Accel Atoms), and publicly available alumni material. I did
+not scrape LinkedIn or any site that disallows it. The seed files are hand-curated and
+reviewed; there is no automated crawler in this build. Every row has a public URL a reviewer
+can open.</p>
+<p><strong>Selection criteria:</strong></p>
+<ul>
+<li>India-headquartered or India-founded.</li>
+<li>Pre-seed to public, roughly 10–5,000 people, with a mix of early, growth, and late-stage
+companies for contrast.</li>
+<li>Product- and engineering-led, active in the last 12 months.</li>
+<li>Founders publicly identifiable, with at least one public contact path.</li>
+<li>Relevant to a full-stack/AI builder: AI, devtools, fintech, SaaS, consumer, health, edtech,
+climate, commerce, logistics, HR tech.</li>
+</ul>
+<p><strong>The sample, measured:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Startups</td>
+<td align="right">55</td>
+</tr>
+<tr>
+<td>Founders</td>
+<td align="right">107</td>
+</tr>
+<tr>
+<td>Sectors</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>Cities</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>Email candidates</td>
+<td align="right">321</td>
+</tr>
+<tr>
+<td>Startups with at least one founder</td>
+<td align="right">55 / 55</td>
+</tr>
+<tr>
+<td>Unique company domains</td>
+<td align="right">55 / 55</td>
+</tr>
+<tr>
+<td>Founders with skills recorded</td>
+<td align="right">107 / 107</td>
+</tr>
+<tr>
+<td>Founders with education recorded</td>
+<td align="right">61 / 107 (57%)</td>
+</tr>
+<tr>
+<td>Founders with hometown recorded</td>
+<td align="right">8 / 107 (7.5%)</td>
+</tr>
+<tr>
+<td>Founders with a public LinkedIn URL recorded</td>
+<td align="right">0 / 107</td>
+</tr>
+<tr>
+<td>Founders with at least one email candidate</td>
+<td align="right">107 / 107</td>
+</tr>
+</tbody></table>
+<p><strong>Sector spread:</strong> Consumer 15, SaaS 10, Fintech 8, Healthtech 4, Edtech 4, Mobility 4, Travel
+4, Logistics 3, Gaming 2, Manufacturing 1.</p>
+<p><strong>City spread:</strong> Bengaluru 21, Gurugram 11, Mumbai 9, Delhi 4, Noida 3, Chennai 3, Hyderabad 2,
+Kolkata 1, Pune 1.</p>
+<p><strong>Stage mix:</strong> Late stage 23, Public 19, Growth 9, Bootstrapped 2, Acquired 2.</p>
+<p><strong>Source mix in the seed:</strong> Wikipedia 50, company website 4, Inc42 company profile 1. Each row
+also has a founder-level source URL where available. The source is the page used to verify the
+company and founder facts, not a claim that every fact came from a single page.</p>
+<p><strong>Why these companies.</strong> I optimised for two things: whether a founding engineer could add
+value in the next six months, and whether the founder is publicly reachable. I included
+growth-stage companies where the engineering bar is high, and early-stage companies where a
+cold email is more likely to be read. I avoided companies with no public founder identity or
+no product surface a junior builder could contribute to.</p>
+<p><strong>Known gaps, not hidden.</strong> Education is missing for 43 founders, hometown for 99, and LinkedIn
+for all 107. The matching engine treats missing data as missing. The Data Health page shows
+these percentages on purpose. A row with a source and a date is more useful than three rows
+without either, and a gap is more honest than a guess.</p>
+<p><strong>Maintenance.</strong> Re-verify quarterly; mark rows stale after 90 days; dedupe by domain; keep a
+change log. The graph is the moat, so provenance matters more than row count.</p>
+<p><strong>Compliance.</strong> Public professional data only; robots.txt respected during research; no
+login-walled pages; no LinkedIn scraping; rate-limited fetches. On the Postgres build the demo
+workspace is cookie-scoped and deletable; the keyless SQLite demo is shared and resets on a cold
+start. For a production version I would add a DPDP/GDPR deletion path
+and a suppression list before any real sending.</p>
+<hr>
+<h2>Email-finding method</h2>
+<p>I treat an email as a hypothesis, not a fact.</p>
+<ol>
+<li><strong>Find a public anchor.</strong> Team page, contact page, press release, GitHub commit, package
+metadata, podcast notes, MCA filings. If the founder published an address, use it.</li>
+<li><strong>Infer the domain pattern.</strong> From anchors on the same domain, rank candidates: <code>first@</code>,
+<code>first.last@</code>, <code>firstlast@</code>, <code>f.last@</code>, <code>firstl@</code>, <code>first_last@</code>. Indian startups commonly
+use <code>first@</code> or <code>first.last@</code>.</li>
+<li><strong>Check the domain.</strong> Syntax, role/disposable account, MX records. This proves the domain
+accepts mail, not that the mailbox exists.</li>
+<li><strong>Verify the mailbox.</strong> SMTP RCPT probe from a dedicated verification host with catch-all
+detection, or a provider API. Never probe from the app&#39;s sending domain; Vercel blocks port
+25. For this assignment I ran MX checks on every domain and did not spend provider credits.</li>
+<li><strong>Score and disclose.</strong> <code>verified</code>, <code>mx_valid</code>, <code>guessed</code>, <code>risky</code>, <code>invalid</code>. The UI shows
+the status next to every address. The user confirms the address before a test send.</li>
+<li><strong>Send safely.</strong> Test-only allowlist; separate domain for any future real sending; SPF,
+DKIM, DMARC; warm-up; bounce suppression; unsubscribe; DPDP-compliant deletion.</li>
+</ol>
+<p><strong>Current run, measured:</strong></p>
+<ul>
+<li>107 founders, 321 generated candidates, 3 patterns per founder on average.</li>
+<li><strong>321 / 321 are <code>mx_valid</code>.</strong> Every company domain publishes a valid MX record.</li>
+<li><strong>0 are <code>verified</code>.</strong> No paid provider was used, so no address claims inbox ownership.</li>
+<li>Average pattern confidence: <strong>71.3%</strong>. Confidence reflects pattern popularity and public
+evidence, not a mailbox check.</li>
+<li>The 6 earlier <code>invalid</code> results were caused by one wrong domain (Zepto); the domain was
+corrected to <code>zeptonow.com</code>, and the whole graph was re-checked. All 55 domains now pass.</li>
+</ul>
+<p><strong>Why I did not run an SMTP probe.</strong> Vercel blocks outbound port 25, and probing from a random
+VPS is both unreliable and ethically questionable at scale. A real product would use a
+dedicated verification provider with catch-all detection, or a dedicated verification host
+with proper rate limits and abuse controls. The app already supports a provider waterfall via
+<code>MILLIONVERIFIER_API_KEY</code>; without a key, the UI stays at <code>mx_valid</code>.</p>
+<p><strong>Cost per 1,000 founders</strong> (public list prices read December 2026, before tax; $1 ≈ ₹90):</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th align="right">Cash per 1,000</th>
+<th>What it proves</th>
+<th>Typical quality</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pattern + MX in-house</td>
+<td align="right">~$0–2 compute</td>
+<td>Domain accepts mail</td>
+<td>50–70% domain-valid; mailbox unknown</td>
+</tr>
+<tr>
+<td>MillionVerifier</td>
+<td align="right">$3.90 at 10k pack; $1.78 at 50k; $0.45 at 1M; 100 free</td>
+<td>Mailbox valid/risky/invalid</td>
+<td>70–85%</td>
+</tr>
+<tr>
+<td>ZeroBounce</td>
+<td align="right">$12.90 at 10k; $6.49 at 100k; $3.20 at 1M; 100 free/mo</td>
+<td>Mailbox valid/risky/invalid</td>
+<td>70–85%</td>
+</tr>
+<tr>
+<td>Hunter</td>
+<td align="right">$24.50/1k on Starter monthly ($49 for 2,000 credits); $17/1k yearly; verification costs 0.5 credit, so ~$12.25/1k monthly</td>
+<td>Find + verify</td>
+<td>70–85%</td>
+</tr>
+<tr>
+<td>Optional full-service finder</td>
+<td align="right">$50–150</td>
+<td>Find + verify + enrichment</td>
+<td>70–90%</td>
+</tr>
+</tbody></table>
+<p><strong>Fully loaded, the expensive part is curation, not verification.</strong> A hybrid run — automated
+discovery and MX, paid verification, human review of the top 100 — takes about 20–30 hours per
+1,000 at ₹300–500/hour (₹6,000–15,000, roughly $70–170) plus $5–20 in verification cash. A
+fully managed list costs $50–150 per 1,000 but gives less control over relevance. My
+recommendation: build the graph once, verify on demand, and spend human time on the top 100,
+not on all 1,000. The marginal cash cost per 1,000 is about <strong>$5–10</strong>; a fully loaded,
+human-reviewed list is about <strong>$100–200</strong>.</p>
+<p><strong>Deliverability.</strong> A real launch needs a separate sending domain, SPF/DKIM/DMARC, mailbox
+warm-up, a 20–50/day ramp, bounce suppression, and unsubscribe handling. None of that is
+needed for a test send, but pretending it is free would be dishonest. The assignment&#39;s
+test-only constraint is also the right product default: nobody should be able to blast
+founders from a demo. Brevo&#39;s free tier (300 emails/day) is enough for test sends.</p>
+<hr>
+<h2>Matching and personalisation</h2>
+<p><strong>The profile is a set of facts, not a blob of CV text.</strong> Education, experience, projects,
+skills, interests, languages, hometown, and target preferences. Each fact has a source (resume
+or answer) and an edit control. The profile page shows the extracted facts before ranking, so
+the user can correct the machine before it writes anything.</p>
+<p><strong>Matching is explainable and deterministic.</strong> The score starts at 52 and adds points:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th align="right">Max points</th>
+<th>How it is computed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Same campus</td>
+<td align="right">30</td>
+<td>Normalised school keys from education + explicit campus keys</td>
+</tr>
+<tr>
+<td>Shared prior company</td>
+<td align="right">20</td>
+<td>Normalised company names in profile experience vs founder history</td>
+</tr>
+<tr>
+<td>Sector / sub-sector</td>
+<td align="right">14</td>
+<td>Exact sector or sub-sector match; partial tag overlap gets 5–10</td>
+</tr>
+<tr>
+<td>Skill overlap</td>
+<td align="right">12</td>
+<td>Token overlap across skills, interests, startup tags (4 per hit, capped)</td>
+</tr>
+<tr>
+<td>Same hometown</td>
+<td align="right">8</td>
+<td>City-key match; rare and high-signal</td>
+</tr>
+<tr>
+<td>City fit</td>
+<td align="right">4</td>
+<td>Startup city equals a target city or the profile&#39;s current city</td>
+</tr>
+<tr>
+<td>Shared language</td>
+<td align="right">4</td>
+<td>Normalised language match</td>
+</tr>
+<tr>
+<td>Decision-maker role</td>
+<td align="right">3</td>
+<td>Founder / CEO / CTO / COO / chief</td>
+</tr>
+<tr>
+<td>Stage fit</td>
+<td align="right">3</td>
+<td>Startup stage equals a target stage</td>
+</tr>
+<tr>
+<td>Text adjacency</td>
+<td align="right">~10</td>
+<td>TF-IDF cosine over profile and company/founder text (round to 0.1)</td>
+</tr>
+</tbody></table>
+<p>The raw total is scaled into a <strong>50–98</strong> score: <code>clamp(52 + raw × 0.53, 50, 98)</code>. Every match
+stores the full breakdown and up to four reason cards. The ranking is deliberately rare-tie
+first: a shared campus (30) outranks every combination of generic sector and skill overlap.
+That is why the demo&#39;s top three are DTU founders.</p>
+<p><strong>Diversity and exclusions.</strong> The people list can be filtered by sector, city, stage, and
+signal; contacted people are not removed automatically because the reviewer needs to see the
+whole graph. A production version would cap people per startup and suppress recently contacted
+founders.</p>
+<p><strong>The email is template-first.</strong> The fixed parts come from facts: name, one-line proof, why this
+company, the ask, the sign-off. The model may rewrite only the connection sentence, using one
+matched signal, 18–34 words. The prompt is: &quot;Use ONLY the facts in the user message. Never
+invent a meeting, a shared employer, a post, a metric, or a personal detail. First person. No
+greeting, no sign-off, no quotation marks, no emoji, no exclamation mark, no numbers.&quot;</p>
+<p>Validation rejects a sentence if it:</p>
+<ul>
+<li>is outside 30–240 characters or contains digits;</li>
+<li>is not first-person;</li>
+<li>claims a meeting, a prior collaboration, a post, a podcast, or a tweet;</li>
+<li>is identical to the deterministic fallback.</li>
+</ul>
+<p>If it fails, the deterministic sentence is used. The user can edit everything before sending.
+This is deliberate. Mapped&#39;s own writing says the AI should write the connection line, not the
+whole email; I agree, and I made the grounding check explicit. It is also why the emails read
+like a person: 90–130 words, one ask, no &quot;I hope this email finds you well&quot;, no praise of the
+company&#39;s &quot;impressive journey&quot;. The subject is short and honest: &quot;DTU &#39;26 → Wingify: a question
+about marketing technology&quot; beats &quot;An exciting opportunity to revolutionize SaaS&quot;.</p>
+<p><strong>Example.</strong> For Krish (DTU IT &#39;26, Researchspace, LangGraph/RAG) and Paras Chopra (Wingify,
+DTU), the connection sentence is: &quot;We&#39;re both DTU alumni; I spend most of my time building AI
+products.&quot; The rest is filled: one line of proof, why Wingify, one ask. If the data does not
+support a personal tie, the email says so and matches on sector/skills instead of inventing a
+connection.</p>
+<p><strong>Measured demo output (7 December 2026):</strong></p>
+<table>
+<thead>
+<tr>
+<th align="right">Rank</th>
+<th>Founder</th>
+<th>Company</th>
+<th align="right">Score</th>
+<th>Primary reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>Paras Chopra</td>
+<td>Wingify</td>
+<td align="right">90.5</td>
+<td>Same campus (DTU)</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Ankit Mehrotra</td>
+<td>Dineout</td>
+<td align="right">90.3</td>
+<td>Same campus (DTU)</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Vijay Shekhar Sharma</td>
+<td>Paytm</td>
+<td align="right">86.1</td>
+<td>Same campus (DTU)</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Vivek Raghavan</td>
+<td>Sarvam AI</td>
+<td align="right">74.9</td>
+<td>Sector + skills</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Jitendra Gupta</td>
+<td>Jupiter</td>
+<td align="right">74.1</td>
+<td>Fintech + skills</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Pratyush Kumar</td>
+<td>Sarvam AI</td>
+<td align="right">72.7</td>
+<td>AI + skills</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Shashank Kumar</td>
+<td>Razorpay</td>
+<td align="right">72.5</td>
+<td>Fintech + skills</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Rahul Chari</td>
+<td>PhonePe</td>
+<td align="right">72.4</td>
+<td>Fintech + skills</td>
+</tr>
+</tbody></table>
+<p>I reviewed the demo&#39;s top eight matches and its three seeded drafts by hand: each reason is
+traceable to a profile fact, each draft is under 130 words, and no draft contains a fact that
+is not in the profile or the public founder record. The shipping database has <strong>0 AI runs</strong>;
+the deterministic path produced every seeded draft. The OpenRouter path is implemented but
+requires a key.</p>
+<hr>
+<h2>Tools and AI used</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenCode + DeepSeek V4.1</td>
+<td>Agentic coding, scaffolding, refactors, QA</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Next.js 16.5, React 19.3, Tailwind CSS 4</td>
+<td>App and design system</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Prisma 6.19 + SQLite / Neon Postgres</td>
+<td>Data model and seed</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>OpenRouter free models</td>
+<td>CV extraction and one-sentence connection rewrites</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>Gemma 4 31B / Nemotron 3 Ultra / Flint 1.1</td>
+<td>Primary and fallback models</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>unpdf, mammoth</td>
+<td>PDF/DOCX text extraction</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Nodemailer + Brevo</td>
+<td>Test sends only</td>
+<td>Free 300/day</td>
+</tr>
+<tr>
+<td>Ethereal</td>
+<td>Zero-key test inbox and preview URLs</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Vercel, GitHub, Google Docs, Loom</td>
+<td>Hosting, source, doc, walkthrough</td>
+<td>Free</td>
+</tr>
+</tbody></table>
+<p>AI is used for two narrow jobs: extracting structured facts from CV text, and rewriting the
+connection sentence. Every AI call has a deterministic fallback. No AI-generated founder or
+email data is trusted without a source. I used the coding agent for speed, then reviewed the
+schema, prompts, send guard, and UI states by hand.</p>
+<p><strong>What AI did not do:</strong> invent founder emails, invent education, choose recipients, send email,
+or write whole drafts unattended. Those are product decisions and safety boundaries, not
+prompts.</p>
+<p><strong>AI observability.</strong> Every model call is logged in <code>AiRun</code> with a prompt hash, model, status,
+latency, token counts, and output excerpt. A failed model does not fail the product: the app
+falls through Gemma 4 31B → Nemotron 3 Ultra → Flint 1.1 → deterministic template.</p>
+<p><strong>Honest note on this build.</strong> The shipped demo was verified with no OpenRouter key, so the AI
+path is not represented as tested. The deterministic path is fully tested. This is a feature:
+a reviewer can evaluate the product without a key, a credit card, or a model account.</p>
+<hr>
+<h2>Tech stack and architecture</h2>
+<p>Next.js App Router + TypeScript + Tailwind CSS 4; Prisma + SQLite locally / Postgres on Neon;
+Vercel for hosting; OpenRouter for free models; Brevo SMTP for test sends; unpdf/mammoth for
+files; zod for validation. One codebase, one deploy, one language.</p>
+<p><strong>Request flow:</strong></p>
+<pre><code>browser → Next.js server → Prisma → SQLite/Postgres
+                      ├── /api/upload → unpdf/mammoth → heuristic parser → optional LLM → profile
+                      ├── /api/profile → deterministic scorer → matches stored
+                      ├── compose → template + optional connection sentence → draft
+                      ├── /api/send-test → four guard checks → Brevo / Ethereal / outbox
+                      └── /api/outreach → status transition + event log
+</code></pre>
+<p><strong>Data model:</strong> <code>User</code> (session-scoped profile), <code>Startup</code>, <code>Person</code>, <code>EmailCandidate</code>, <code>Match</code>,
+<code>EmailDraft</code>, <code>OutreachEvent</code>, <code>AiRun</code>. Both schemas store arrays and objects as JSON strings so
+SQLite and Postgres behave identically. Sessions are anonymous httpOnly cookies; no passwords,
+no team accounts. On Postgres, a demo click creates a private copy of the seeded workspace so
+edits do not leak between evaluators. On the temporary SQLite deployment the seeded demo
+workspace is shared, because each serverless instance has its own <code>/tmp</code> copy; the dashboard
+says so in that mode.</p>
+<p><strong>Why this stack:</strong> one language and one deploy remove coordination cost; server components
+keep the app fast; Prisma makes the schema and seed reproducible; SQLite makes local setup
+zero-friction; Neon&#39;s free tier is enough for a demo; Vercel&#39;s free tier is reliable and fast;
+OpenRouter&#39;s free models keep inference at zero. The trade-off is vendor concentration and
+free-tier limits, which the fallback chain and deterministic core mitigate.</p>
+<p><strong>Reliability:</strong> three-model fallback chain, 25-second timeouts, deterministic fallbacks,
+preloaded demo data, a test-send allowlist, idempotent seed, and clear error states. Secrets
+live in environment variables; <code>.env.example</code> is committed and <code>.env</code> is gitignored. The app
+never logs raw CV text or keys.</p>
+<p><strong>Safety details.</strong> The send route rejects (1) known founder addresses, (2) the target company&#39;s
+domain, and (3) any address other than <code>TEST_RECIPIENT</code> when it is configured. It also refuses
+to use real SMTP when <code>TEST_RECIPIENT</code> is empty. Test subjects are prefixed <code>[TEST]</code>, and test
+sends are logged separately from manual outreach.</p>
+<hr>
+<h2>Costs</h2>
+<p><strong>Build:</strong> ₹0. The entire stack runs on free tiers. An optional domain is ~₹800/year and is not
+needed for submission.</p>
+<p><strong>Run at demo scale:</strong> Vercel Hobby $0, Neon Free $0, OpenRouter free models $0, Brevo free
+300/day $0, GitHub/Docs/Loom $0. Total <strong>$0/month</strong>. The only variable cost is optional inbox
+verification.</p>
+<p><strong>At 1,000 active users/month</strong> (20 matches and 5 drafts each):</p>
+<table>
+<thead>
+<tr>
+<th>Line item</th>
+<th align="right">Monthly</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vercel Pro</td>
+<td align="right">$20</td>
+</tr>
+<tr>
+<td>Neon Launch</td>
+<td align="right">$19</td>
+</tr>
+<tr>
+<td>LLM (paid models; free models + caching can be $0)</td>
+<td align="right">$10–30</td>
+</tr>
+<tr>
+<td>Email / SMTP</td>
+<td align="right">$0–15</td>
+</tr>
+<tr>
+<td>Verification (on-demand, top slice)</td>
+<td align="right">$2–9</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td align="right">$0–20</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>~$50–110/month</strong></td>
+</tr>
+</tbody></table>
+<p>At 10,000 users, roughly <strong>$300–700/month</strong>. The unit economics are dominated by verification
+and human review, not inference. Caching, deterministic first passes, and on-demand
+verification keep the marginal cost per user under $0.10 at demo scale.</p>
+<p><strong>Verification unit economics.</strong> Pattern generation and MX are compute-only. A paid mailbox
+check is $0.45–$3.90 per 1,000 depending on provider and pack size. Human review is the real
+cost: 20–30 hours per 1,000 at ₹300–500/hour is ₹6,000–15,000. That is why the product
+verifies the top 100 on demand rather than pre-verifying the entire graph.</p>
+<p><strong>What would make it cheaper:</strong> cache every generation by input hash; call the LLM only for
+the connection sentence; verify emails on demand; use one offline embedding pass instead of
+per-request inference; batch provider verification; keep the top 100 human-reviewed while the
+long tail stays <code>mx_valid</code>.</p>
+<hr>
+<h2>Limitations and trade-offs</h2>
+<ul>
+<li><strong>55 startups, not 2,200.</strong> Deliberate: quality, provenance, and a complete loop over fake
+scale. The sample is enough to prove the method, not enough to be a business.</li>
+<li><strong>Email coverage is partial.</strong> All 321 candidates are <code>mx_valid</code>, not <code>verified</code>. Ownership
+is unproven. The UI never hides this. A production system needs a provider waterfall and
+bounce feedback.</li>
+<li><strong>Coverage gaps are real.</strong> Education is recorded for 57% of founders, hometown for 7.5%,
+LinkedIn for 0%. The matching engine degrades gracefully, but the shortlist is weaker for
+founders with thin public data.</li>
+<li><strong>No live inbox sync.</strong> Replies are marked manually; the tracker is a pipeline, not a mail
+client. IMAP/Gmail sync is the next engineering step, not a fake feature.</li>
+<li><strong>Free LLM rate limits can degrade quality.</strong> The deterministic template still works, and the
+UI says when a fallback was used.</li>
+<li><strong>Matching is rules + TF-IDF, not embeddings or learning-to-rank.</strong> Explainable, cheap, less
+semantic. The upgrade path is an offline embedding index plus a learning-to-rank model
+trained on replies.</li>
+<li><strong>No auth, teams, sequences, scheduling, unsubscribe, or bulk send.</strong> Test-only by design.
+Those are product and compliance work, not a one-day scope.</li>
+<li><strong>Data can go stale.</strong> Last-verified dates and a 90-day stale badge mitigate, not eliminate,
+this.</li>
+<li><strong>The demo deployment is ephemeral.</strong> A temporary Vercel deployment uses an SQLite snapshot
+copied to <code>/tmp</code>; durable multi-visitor state needs Neon. The repo is ready for that switch.</li>
+<li><strong>Deliverability is not production-grade.</strong> A real launch needs a separate domain, warm-up,
+SPF/DKIM/DMARC, and compliance. The assignment forbids real sends, so I did not build a
+sender that could be misused.</li>
+</ul>
+<p>The trade-off I would revisit first: replacing the hand-curated graph with a semi-automated
+enrichment pipeline that keeps provenance. That is the difference between a demo and a data
+product.</p>
+<hr>
+<h2>Beyond the product (brownie points)</h2>
+<p>The product I would build is the <strong>trust layer for early-career outreach in India</strong>, not another
+blaster.</p>
+<ul>
+<li><strong>Warm paths:</strong> alumni, investors, portfolio companies, prior employers, and mutual
+connections, ranked by rarity. A shared college is a better reason than a shared industry.</li>
+<li><strong>Signals:</strong> recent funding, hiring posts, product launches, founder interviews. Trigger a
+relevant email at the right time instead of a generic &quot;congrats on the funding&quot;.</li>
+<li><strong>Reply intelligence:</strong> Gmail/IMAP sync, reply classification, follow-up reminders, and a
+learning-to-rank loop trained on replies and positive responses.</li>
+<li><strong>Verification infrastructure:</strong> provider waterfall, catch-all resolution, bounce feedback,
+suppression lists, and a confidence score that improves with every send. This is the part
+most tools hide; I would make it visible.</li>
+<li><strong>Scale:</strong> a queue-based enrichment pipeline, entity resolution/dedupe, offline embeddings,
+multi-domain sending, and DPDP/GDPR controls.</li>
+<li><strong>Direction:</strong> start with students and founding engineers, expand to startup recruiting and
+founder-led sales. Monetise verification credits and seats; the moat is the India founder
+graph plus reply data, not the email writer.</li>
+<li><strong>Metrics:</strong> verified-email coverage, reply rate, positive reply rate, time-to-first-send,
+data freshness. The north star is positive replies per 100 reviewed emails, not emails sent.</li>
+</ul>
+<p>If I owned the roadmap, the first three bets would be: (1) make every claim traceable to a
+source, (2) make verification a first-class UI, and (3) close the reply loop so the ranking
+learns from what actually worked. The email writer is a commodity; the graph and the feedback
+loop are not.</p>
+<hr>
+<p><em>Built for the Proofr internship assignment, December 2026. No founder was contacted.</em></p>
+
+</body>
+</html>

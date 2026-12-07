@@ -299,7 +299,8 @@ src/
     cv.ts                Heuristic CV extraction + AI merge
     seed-data.ts         Dataset loading and demo seeding
 docs/
-  methodology.md         The nine-section methodology (Google Doc source)
+  methodology.md         The nine-section methodology (canonical text)
+  methodology-google-doc.html  Styled copy-paste version for Google Docs
   google-doc.md          Paste-ready instructions for publishing the Doc
   loom-script.md         A timed walkthrough script
   submission-checklist.md
