@@ -7,31 +7,35 @@ Use this as the last pass before the Tally form. The assignment deadline is **Mo
 
 | Item | Where it lives | Status |
 |---|---|---|
-| Hosted tool | One-click import: https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart | [ ] |
+| Hosted tool | **https://coldstart-delta.vercel.app** | [x] |
 | GitHub repository | https://github.com/powerxranger/coldstart | [x] |
 | Methodology Google Doc | Public Doc, "Anyone with the link → Viewer" | [ ] |
 | Loom walkthrough | Loom share URL, public | [ ] |
 
-> The repo is live and the app is ready. Vercel now requires the owner to authorize deploys, so
-> the hosted URL needs one click from Krish's Vercel account. The import above needs no keys or
-> environment variables for the demo. Paste the resulting URL into the Tally form.
+> The app is deployed and public. Open <https://coldstart-delta.vercel.app>, click **Explore the
+> demo**, and the seeded workspace loads with no login and no keys. Only the Google Doc, Loom,
+> and Tally form remain.
 
-## 2. Accounts and keys (user action)
+## 2. Accounts and keys
 
-- [ ] **Vercel** — log in at vercel.com (Hobby plan, free).
-- [ ] **Neon** — create a free Postgres project; copy the pooled connection string.
-- [ ] **Brevo** — create a free account; SMTP key from *SMTP & API → SMTP*.
-- [ ] **OpenRouter** — optional free key from openrouter.ai/keys.
-- [ ] **Google** — create the public Doc from `docs/methodology.md`.
+- [x] **Vercel** — account connected; project `krish-8f26/coldstart` is deployed.
+- [ ] **Google** — create the public Doc from `docs/methodology-google-doc.html`.
 - [ ] **Loom** — record from `docs/loom-script.md`.
+- [ ] **Brevo** — optional, only if you want a real test email to your own inbox.
+- [ ] **OpenRouter** — optional, only if you want live AI rewrites instead of the fallback.
+- [ ] **Neon** — optional, only if you want durable state and private demo clones.
+- [ ] **MillionVerifier** — optional, only if you want paid inbox verification.
 
-## 3. Deploy to Vercel (fast path)
+The demo needs none of the optional keys. Test sends use an Ethereal sandbox preview and return a
+URL; the app never sends to a founder.
 
-1. Open the one-click import: <https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart>.
-2. Authorize Vercel and accept the defaults. Do **not** add environment variables for the demo.
-3. Deploy. Copy the public URL into the Tally form and the methodology doc.
-4. Optional, for durable state and private demo clones: add a free Neon `DATABASE_URL`, set the
-   build command to `npm run build:prod`, and use these environment variables:
+## 3. Deployment (already live)
+
+- Hosted app: <https://coldstart-delta.vercel.app>
+- Vercel project: <https://vercel.com/krish-8f26/coldstart>
+- Redeploy from this folder with `npx vercel --prod --yes`.
+- Optional durable upgrade: add a free Neon `DATABASE_URL`, set the build command to
+  `npm run build:prod`, and use these environment variables:
 
    - `DATABASE_URL` = Neon pooled Postgres URL
    - `TEST_RECIPIENT` = your own inbox (required before SMTP)
@@ -44,7 +48,7 @@ Use this as the last pass before the Tally form. The assignment deadline is **Mo
    - `OPENROUTER_MODEL` = `google/gemma-4-31b-it:free`
    - `NEXT_PUBLIC_APP_URL` = `https://your-project.vercel.app`
 
-5. For the Neon path, push the Postgres schema and seed once:
+1. For the Neon path, push the Postgres schema and seed once:
 
    ```powershell
    $env:DATABASE_URL="postgresql://..."
@@ -53,8 +57,8 @@ Use this as the last pass before the Tally form. The assignment deadline is **Mo
    npm run db:seed
    ```
 
-6. Redeploy. Open `/api/demo` through the **Explore the live demo** button.
-7. Verify:
+2. Redeploy. Open `/api/demo` through the **Explore the live demo** button.
+3. Verify:
    - [ ] Dashboard loads with 107 matches.
    - [ ] People list shows top DTU founders.
    - [ ] Person page shows email confidence labels.

@@ -12,15 +12,15 @@ true connection — then send a test to yourself and track the outreach.
 
 Built by **Krish Aggarwal** for the Proofr internship assignment.
 
-[One-click deploy](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart) · [GitHub](https://github.com/powerxranger/coldstart) · [Methodology](docs/methodology.md) · [Loom walkthrough](docs/loom-script.md)
+[Live demo](https://coldstart-delta.vercel.app) · [GitHub](https://github.com/powerxranger/coldstart) · [Methodology](docs/methodology.md) · [Loom walkthrough](docs/loom-script.md)
 
 </div>
 
-> **Hosted demo.** Click **One-click deploy**, authorize Vercel, and accept the defaults. No
-> environment variables or database are required for the demo: the seeded SQLite snapshot is
-> copied to `/tmp` on first request. Vercel gives you a URL in about two minutes. For durable
-> state and a private demo workspace per visitor, add a free Neon `DATABASE_URL` and set the
-> build command to `npm run build:prod`.
+> **Live demo:** <https://coldstart-delta.vercel.app>. Open it, click **Explore the demo**, and you
+> get a seeded workspace with 55 startups, 107 founders, ranked matches, and editable drafts. No
+> login, no keys, no database setup. The keyless deployment runs on an ephemeral SQLite snapshot,
+> so edits are shared and reset on a cold start; the Neon-backed path documented below gives each
+> visitor a private workspace.
 
 > **Test mode by design.** Coldstart cannot email a founder. The only address it will deliver
 > to is the one configured in `TEST_RECIPIENT` (or, locally, an Ethereal sandbox inbox).

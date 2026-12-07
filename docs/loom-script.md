@@ -1,7 +1,8 @@
 # Coldstart — Loom walkthrough script
 
 **Target length:** 3:30–4:00. Record at 1080p or 1440p, browser at 100% zoom, clean desktop.
-Use the hosted demo if it is live; otherwise run locally with `npm run dev`.
+Use the live app at <https://coldstart-delta.vercel.app>; the same flow works locally with
+`npm run dev`.
 
 **Before recording**
 
@@ -24,9 +25,9 @@ Use the hosted demo if it is live; otherwise run locally with `npm run dev`.
 > actually worth writing to, and what can I truthfully say to them? I'm Krish, and this is
 > Coldstart."
 
-## 0:20 — 0:50 · One-click demo
+## 0:20 — 0:50 · Live demo
 
-**Do:** click **Explore the live demo**.
+**Do:** open <https://coldstart-delta.vercel.app> and click **Explore the live demo**.
 
 **Show:** dashboard.
 

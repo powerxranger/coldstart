@@ -8,27 +8,25 @@ The public Google Doc is just `docs/methodology.md`. Nothing needs to be rewritt
 2. Select all (`Ctrl+A`), copy (`Ctrl+C`).
 3. Open <https://docs.new>, title it **Coldstart — Methodology**, and paste (`Ctrl+V`).
 4. Google Docs keeps the headings, bold text, tables, and code blocks.
-5. Replace the hosted-demo placeholder at the top with the Vercel URL.
+5. The live URL is already in the document: <https://coldstart-delta.vercel.app>.
 6. Insert 2–3 screenshots from `screenshots/`: dashboard, compose, data health.
 7. **Share → Anyone with the link → Viewer → Copy link.**
 8. Open the link in a private window to confirm it is public.
 
-If you prefer plain text, paste `docs/methodology.md` instead and set the nine headings below
-as **Heading 1**, in this exact order:
-   1. Approach
-   2. Data sourcing
-   3. Email-finding method
-   4. Matching and personalisation
-   5. Tools and AI used
-   6. Tech stack and architecture
-   7. Costs
-   8. Limitations and trade-offs
-   9. Beyond the product (brownie points)
-5. Replace the hosted-demo placeholder at the top with the Vercel URL from the one-click import.
-6. Add the GitHub link if it is not already visible: <https://github.com/powerxranger/coldstart>.
-7. Insert 2–3 screenshots from `screenshots/`: dashboard, compose, data health.
-8. **Share → Anyone with the link → Viewer → Copy link.**
-9. Open the link in a private window to confirm it is public.
+If you prefer plain text, paste `docs/methodology.md` and set these nine headings as
+**Heading 1**, in this exact order:
+
+1. Approach
+2. Data sourcing
+3. Email-finding method
+4. Matching and personalisation
+5. Tools and AI used
+6. Tech stack and architecture
+7. Costs
+8. Limitations and trade-offs
+9. Beyond the product (brownie points)
+
+Then add the GitHub link, insert the screenshots, and share as above.
 
 ## Paste-ready one-line description
 

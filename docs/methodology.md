@@ -1,11 +1,10 @@
 # Coldstart — Methodology
 
 **A cold-emailing tool for the Indian startup ecosystem**
-Built by Krish Aggarwal · [GitHub](https://github.com/powerxranger/coldstart) · [One-click deploy](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart)
+Built by Krish Aggarwal · [Live demo](https://coldstart-delta.vercel.app) · [GitHub](https://github.com/powerxranger/coldstart)
 
-> **Hosted demo:** deploy this repo with the one-click Vercel import (no keys required), then
-> paste the resulting URL here. The local demo is identical. This document is the source text
-> for the public Google Doc.
+> This document is the source text for the public Google Doc. The live tool is at
+> <https://coldstart-delta.vercel.app>.
 >
 > Numbers below are measured from the seeded graph on 7 December 2026. Vendor prices are public
 > list prices read in December 2026, before tax, and are cited only to explain the cost model.
