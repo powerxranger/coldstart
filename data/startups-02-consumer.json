@@ -1,0 +1,344 @@
+{
+  "startups": [
+    {
+      "slug": "zomato",
+      "name": "Zomato",
+      "domain": "zomato.com",
+      "sector": "Consumer",
+      "subSector": "Food delivery",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2008,
+      "employeeRange": "5,000–10,000",
+      "description": "India's food delivery and restaurant discovery leader, now part of Eternal alongside Blinkit, Hyperpure and District.",
+      "tags": ["food delivery", "restaurants", "quick commerce", "consumer", "AI"],
+      "website": "https://www.zomato.com",
+      "careersUrl": "https://www.zomato.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zomato",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Deepinder Goyal",
+          "role": "Founder & Vice Chairman",
+          "bio": "Started Zomato as FoodieBay while working at Bain. Built it into a global restaurant discovery and food delivery business.",
+          "education": ["IIT Delhi · B.Tech Mathematics & Computing"],
+          "priorCompanies": ["Bain & Company"],
+          "skills": ["consumer", "marketplaces", "scaling", "brand"],
+          "interests": ["consumer", "food", "AI", "quick commerce"],
+          "languages": ["English", "Hindi", "Punjabi"],
+          "hometown": "Chandigarh",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Deepinder_Goyal"
+        },
+        {
+          "name": "Pankaj Chaddah",
+          "role": "Co-founder",
+          "bio": "Co-founded Zomato with Deepinder Goyal and helped build its early restaurant discovery and delivery playbook.",
+          "education": ["IIT Delhi · B.Tech Mechanical Engineering"],
+          "priorCompanies": ["Bain & Company"],
+          "skills": ["operations", "marketplaces", "consumer", "product"],
+          "interests": ["consumer", "food", "health", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Zomato"
+        }
+      ]
+    },
+    {
+      "slug": "meesho",
+      "name": "Meesho",
+      "domain": "meesho.com",
+      "sector": "Consumer",
+      "subSector": "Social commerce",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "employeeRange": "1,000–5,000",
+      "description": "A reseller-first commerce platform that helps small sellers and entrepreneurs across India sell through WhatsApp and social channels.",
+      "tags": ["social commerce", "resellers", "marketplace", "SMB", "Tier 2"],
+      "website": "https://www.meesho.com",
+      "careersUrl": "https://www.meesho.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Meesho",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Vidit Aatrey",
+          "role": "Founder & CEO",
+          "bio": "Co-founded Meesho after working at ITC and InMobi. Focused on unlocking entrepreneurship for first-time sellers in small-town India.",
+          "education": ["IIT Delhi · B.Tech Computer Science"],
+          "priorCompanies": ["ITC", "InMobi"],
+          "skills": ["marketplaces", "consumer", "growth", "strategy"],
+          "interests": ["consumer", "social commerce", "SMB software", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Meesho"
+        },
+        {
+          "name": "Sanjeev Barnwal",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Meesho and leads its engineering and data platforms, including the recommendation systems behind its reseller marketplace.",
+          "education": ["IIT Delhi · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["engineering", "recommendations", "marketplaces", "data"],
+          "interests": ["consumer", "AI", "marketplaces", "developer tools"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Meesho"
+        }
+      ]
+    },
+    {
+      "slug": "urban-company",
+      "name": "Urban Company",
+      "domain": "urbancompany.com",
+      "sector": "Consumer",
+      "subSector": "Home services",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2014,
+      "employeeRange": "1,000–5,000",
+      "description": "India's largest home services marketplace, offering beauty, repair, cleaning and appliance services through trained professionals.",
+      "tags": ["home services", "marketplace", "beauty", "repair", "consumer"],
+      "website": "https://www.urbancompany.com",
+      "careersUrl": "https://www.urbancompany.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Urban_Company",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Abhiraj Singh Bhal",
+          "role": "Co-founder & CEO",
+          "bio": "Former Bain consultant and movie producer who co-founded Urban Company to organize India's home services market.",
+          "education": ["IIT Delhi · B.Tech Mechanical Engineering", "IIM Ahmedabad · MBA"],
+          "priorCompanies": ["Bain & Company"],
+          "skills": ["operations", "marketplaces", "consumer", "strategy"],
+          "interests": ["consumer", "home services", "AI", "SMB software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Urban_Company"
+        },
+        {
+          "name": "Varun Khaitan",
+          "role": "Co-founder",
+          "bio": "Co-founded Urban Company after consulting at Bain. Leads city operations and service quality across markets.",
+          "education": ["IIT Delhi · B.Tech Civil Engineering"],
+          "priorCompanies": ["Bain & Company"],
+          "skills": ["operations", "quality", "marketplaces", "expansion"],
+          "interests": ["consumer", "home services", "logistics", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Urban_Company"
+        },
+        {
+          "name": "Raghav Chandra",
+          "role": "Co-founder",
+          "bio": "Co-founded Urban Company and previously built products at Housing.com. Focused on technology and product across the marketplace.",
+          "education": ["IIT Delhi · B.Tech Computer Science"],
+          "priorCompanies": ["Housing.com"],
+          "skills": ["product", "engineering", "marketplaces", "consumer"],
+          "interests": ["consumer", "AI", "home services", "developer tools"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Urban_Company"
+        }
+      ]
+    },
+    {
+      "slug": "lenskart",
+      "name": "Lenskart",
+      "domain": "lenskart.com",
+      "sector": "Consumer",
+      "subSector": "Eyewear",
+      "stage": "Late stage",
+      "city": "Gurugram",
+      "foundedYear": 2010,
+      "employeeRange": "5,000–10,000",
+      "description": "An omni-channel eyewear brand using technology, home eye tests and automated lens manufacturing to make glasses affordable and accessible.",
+      "tags": ["eyewear", "D2C", "retail", "manufacturing", "AI"],
+      "website": "https://www.lenskart.com",
+      "careersUrl": "https://www.lenskart.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lenskart",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Peyush Bansal",
+          "role": "Founder & CEO",
+          "bio": "Founded Lenskart after an earlier e-commerce venture. Known for betting on vertical integration, robotics and affordable eyewear at scale.",
+          "education": ["McGill University · B.Com"],
+          "priorCompanies": ["Microsoft"],
+          "skills": ["retail", "manufacturing", "brand", "scaling"],
+          "interests": ["consumer", "D2C", "AI", "health"],
+          "languages": ["English", "Hindi", "Punjabi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Peyush_Bansal"
+        },
+        {
+          "name": "Amit Chaudhary",
+          "role": "Co-founder",
+          "bio": "Co-founded Lenskart and has led its supply chain, manufacturing and omni-channel expansion.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["supply chain", "manufacturing", "retail", "operations"],
+          "interests": ["consumer", "D2C", "health", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.lenskart.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "mamaearth",
+      "name": "Mamaearth",
+      "domain": "mamaearth.in",
+      "sector": "Consumer",
+      "subSector": "Beauty & personal care",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2016,
+      "employeeRange": "1,000–5,000",
+      "description": "A purpose-led D2C personal care brand built around toxin-free products for babies and families, now part of Honasa Consumer.",
+      "tags": ["D2C", "beauty", "personal care", "ecommerce", "brand"],
+      "website": "https://mamaearth.in",
+      "careersUrl": "https://www.honasa.in/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mamaearth",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Varun Alagh",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Mamaearth after a corporate career at HUL and Coca-Cola. Built Honasa into a house of D2C brands.",
+          "education": ["University of Delhi · B.Com", "IIM Lucknow · MBA"],
+          "priorCompanies": ["Hindustan Unilever", "Coca-Cola"],
+          "skills": ["brand", "D2C", "ecommerce", "scaling"],
+          "interests": ["consumer", "D2C", "beauty", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Mamaearth"
+        },
+        {
+          "name": "Ghazal Alagh",
+          "role": "Co-founder & Chief Innovation Officer",
+          "bio": "Co-founded Mamaearth and leads product innovation. Started as a self-taught artist and built the brand's toxin-free product philosophy.",
+          "education": ["Panjab University · BCA"],
+          "priorCompanies": [],
+          "skills": ["product", "brand", "research", "D2C"],
+          "interests": ["consumer", "D2C", "beauty", "health"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Mamaearth"
+        }
+      ]
+    },
+    {
+      "slug": "boat",
+      "name": "boAt",
+      "domain": "boat-lifestyle.com",
+      "sector": "Consumer",
+      "subSector": "Audio & wearables",
+      "stage": "Public",
+      "city": "Mumbai",
+      "foundedYear": 2016,
+      "employeeRange": "500–1,000",
+      "description": "India's leading audio and wearables brand, built through community-led marketing and affordable design-forward products.",
+      "tags": ["D2C", "audio", "wearables", "community", "ecommerce"],
+      "website": "https://www.boat-lifestyle.com",
+      "careersUrl": "https://www.boat-lifestyle.com/pages/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/BoAt_(company)",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Aman Gupta",
+          "role": "Co-founder & CMO",
+          "bio": "Co-founded boAt and turned it into a youth lifestyle brand through music, cricket and community marketing. Also a Shark Tank India investor.",
+          "education": ["University of Delhi · B.Com", "Chartered Accountant"],
+          "priorCompanies": ["Citi", "KPMG"],
+          "skills": ["brand", "marketing", "D2C", "community"],
+          "interests": ["consumer", "D2C", "music", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Aman_Gupta"
+        },
+        {
+          "name": "Sameer Mehta",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded boAt and leads product, supply chain and international expansion for the audio and wearables brand.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["product", "supply chain", "D2C", "retail"],
+          "interests": ["consumer", "D2C", "wearables", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.boat-lifestyle.com/pages/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "zepto",
+      "name": "Zepto",
+      "domain": "zeptonow.com",
+      "sector": "Consumer",
+      "subSector": "Quick commerce",
+      "stage": "Late stage",
+      "city": "Mumbai",
+      "foundedYear": 2021,
+      "employeeRange": "5,000–10,000",
+      "description": "A 10-minute grocery delivery platform built on a dense network of dark stores and a fast, algorithm-driven delivery fleet.",
+      "tags": ["quick commerce", "grocery", "consumer", "logistics", "AI"],
+      "website": "https://www.zeptonow.com",
+      "careersUrl": "https://www.zeptonow.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zepto_(company)",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Aadit Palicha",
+          "role": "Co-founder & CEO",
+          "bio": "Started Zepto as a Stanford student and left to build quick commerce in India. Focused on speed, unit economics and supply chain.",
+          "education": ["Stanford University · Computer Science (dropout)"],
+          "priorCompanies": [],
+          "skills": ["operations", "supply chain", "consumer", "scaling"],
+          "interests": ["consumer", "quick commerce", "AI", "logistics"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Zepto_(company)"
+        },
+        {
+          "name": "Kaivalya Vohra",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Zepto with Aadit after leaving Stanford. Leads product and technology for the quick commerce platform.",
+          "education": ["Stanford University · Computer Science (dropout)"],
+          "priorCompanies": [],
+          "skills": ["engineering", "product", "data", "logistics"],
+          "interests": ["consumer", "AI", "quick commerce", "developer tools"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Zepto_(company)"
+        }
+      ]
+    },
+    {
+      "slug": "blinkit",
+      "name": "Blinkit",
+      "domain": "blinkit.com",
+      "sector": "Consumer",
+      "subSector": "Quick commerce",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2013,
+      "employeeRange": "5,000–10,000",
+      "description": "India's pioneering quick commerce platform, delivering groceries and essentials in minutes through a network of dark stores.",
+      "tags": ["quick commerce", "grocery", "logistics", "consumer", "AI"],
+      "website": "https://blinkit.com",
+      "careersUrl": "https://blinkit.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blinkit",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Albinder Dhindsa",
+          "role": "Founder & CEO",
+          "bio": "Co-founded Grofers, which became Blinkit, and now leads Eternal as Group CEO. Early Zomato team member with a background in logistics.",
+          "education": ["IIT Delhi · B.Tech Chemical Engineering", "Stanford University · MBA"],
+          "priorCompanies": ["Zomato", "Cambridge Systematics"],
+          "skills": ["operations", "logistics", "scaling", "consumer"],
+          "interests": ["consumer", "quick commerce", "AI", "logistics"],
+          "languages": ["English", "Hindi", "Punjabi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Blinkit"
+        },
+        {
+          "name": "Saurabh Kumar",
+          "role": "Co-founder",
+          "bio": "Co-founded Grofers with Albinder Dhindsa and helped build the supply chain and dark store model behind Blinkit.",
+          "education": ["IIT Delhi · B.Tech"],
+          "priorCompanies": ["Cambridge Systematics"],
+          "skills": ["supply chain", "operations", "logistics", "strategy"],
+          "interests": ["consumer", "quick commerce", "logistics", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Blinkit"
+        }
+      ]
+    }
+  ]
+}

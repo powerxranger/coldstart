@@ -1,0 +1,239 @@
+{
+  "startups": [
+    {
+      "slug": "darwinbox",
+      "name": "Darwinbox",
+      "domain": "darwinbox.com",
+      "sector": "SaaS",
+      "subSector": "HR technology",
+      "stage": "Late stage",
+      "city": "Hyderabad",
+      "foundedYear": 2015,
+      "employeeRange": "1,000–5,000",
+      "description": "A cloud-based HR management platform for large enterprises, covering hiring, onboarding, payroll, performance and employee engagement.",
+      "tags": ["HR tech", "SaaS", "enterprise", "payroll", "AI"],
+      "website": "https://darwinbox.com",
+      "careersUrl": "https://darwinbox.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Darwinbox",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Chaitanya Peddi",
+          "role": "Co-founder & Product Head",
+          "bio": "Co-founded Darwinbox to modernize HR workflows for large enterprises across Asia. Focused on product depth and employee experience.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["product", "HR tech", "enterprise", "SaaS"],
+          "interests": ["SaaS", "AI", "HR tech", "enterprise software"],
+          "languages": ["English", "Hindi", "Telugu"],
+          "sourceUrl": "https://darwinbox.com/about-us"
+        },
+        {
+          "name": "Jayant Paleti",
+          "role": "Co-founder",
+          "bio": "Co-founded Darwinbox and leads business strategy, enterprise sales and international expansion.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["enterprise sales", "strategy", "SaaS", "HR tech"],
+          "interests": ["SaaS", "AI", "HR tech", "enterprise software"],
+          "languages": ["English", "Hindi", "Telugu"],
+          "sourceUrl": "https://darwinbox.com/about-us"
+        },
+        {
+          "name": "Rohit Chennamaneni",
+          "role": "Co-founder",
+          "bio": "Co-founded Darwinbox and leads engineering and platform architecture for its HR suite.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["engineering", "SaaS", "platform", "HR tech"],
+          "interests": ["SaaS", "AI", "developer tools", "HR tech"],
+          "languages": ["English", "Hindi", "Telugu"],
+          "sourceUrl": "https://darwinbox.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "keka",
+      "name": "Keka",
+      "domain": "keka.com",
+      "sector": "SaaS",
+      "subSector": "HR technology",
+      "stage": "Growth",
+      "city": "Hyderabad",
+      "foundedYear": 2014,
+      "employeeRange": "500–1,000",
+      "description": "An HR and payroll platform for growing businesses, combining leave, attendance, performance and hiring in one product.",
+      "tags": ["HR tech", "payroll", "SaaS", "SMB", "AI"],
+      "website": "https://www.keka.com",
+      "careersUrl": "https://www.keka.com/careers",
+      "sourceUrl": "https://www.keka.com/about-us",
+      "sourceName": "Company website",
+      "people": [
+        {
+          "name": "Vijay Yalamanchili",
+          "role": "Founder & CEO",
+          "bio": "Founded Keka to build HR software that growing Indian companies actually enjoy using, with a strong focus on design and payroll depth.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["product", "HR tech", "SaaS", "design"],
+          "interests": ["SaaS", "AI", "HR tech", "SMB software"],
+          "languages": ["English", "Hindi", "Telugu"],
+          "sourceUrl": "https://www.keka.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "wow-momo",
+      "name": "Wow! Momo",
+      "domain": "wowmomo.com",
+      "sector": "Consumer",
+      "subSector": "Quick service restaurants",
+      "stage": "Late stage",
+      "city": "Kolkata",
+      "foundedYear": 2008,
+      "employeeRange": "1,000–5,000",
+      "description": "A homegrown quick-service restaurant chain built around momos, now spanning multiple food brands and retail formats across India.",
+      "tags": ["QSR", "food", "consumer", "franchise", "brand"],
+      "website": "https://www.wowmomo.com",
+      "careersUrl": "https://www.wowmomo.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wow!_Momo",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Sagar Daryani",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Wow! Momo as a student and built it into one of India's largest homegrown QSR chains.",
+          "education": ["St. Xavier's College Kolkata · B.Com"],
+          "priorCompanies": [],
+          "skills": ["brand", "QSR", "consumer", "scaling"],
+          "interests": ["consumer", "food", "AI", "franchise"],
+          "languages": ["English", "Hindi", "Bengali"],
+          "sourceUrl": "https://www.wowmomo.com/about-us"
+        },
+        {
+          "name": "Binod Kumar",
+          "role": "Co-founder",
+          "bio": "Co-founded Wow! Momo and leads supply chain, kitchen operations and franchise expansion.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "supply chain", "QSR", "franchise"],
+          "interests": ["consumer", "food", "AI", "supply chain"],
+          "languages": ["English", "Hindi", "Bengali"],
+          "sourceUrl": "https://www.wowmomo.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "firstcry",
+      "name": "FirstCry",
+      "domain": "firstcry.com",
+      "sector": "Consumer",
+      "subSector": "Baby & kids commerce",
+      "stage": "Public",
+      "city": "Pune",
+      "foundedYear": 2010,
+      "employeeRange": "5,000–10,000",
+      "description": "India's largest baby and kids products retailer, operating an omnichannel network of stores and an online marketplace.",
+      "tags": ["ecommerce", "baby care", "retail", "consumer", "omnichannel"],
+      "website": "https://www.firstcry.com",
+      "careersUrl": "https://www.firstcry.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/FirstCry",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Supam Maheshwari",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded FirstCry after building Brainvisa. Built an omnichannel baby-care retailer with a strong private-label business.",
+          "education": ["IIM Ahmedabad · MBA"],
+          "priorCompanies": ["Brainvisa"],
+          "skills": ["ecommerce", "retail", "consumer", "scaling"],
+          "interests": ["consumer", "ecommerce", "AI", "retail"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/FirstCry"
+        },
+        {
+          "name": "Amitava Saha",
+          "role": "Co-founder",
+          "bio": "Co-founded FirstCry and leads operations, supply chain and its offline store network.",
+          "education": [],
+          "priorCompanies": ["Brainvisa"],
+          "skills": ["operations", "supply chain", "retail", "ecommerce"],
+          "interests": ["consumer", "ecommerce", "AI", "retail"],
+          "languages": ["English", "Hindi", "Bengali"],
+          "sourceUrl": "https://www.firstcry.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "purplle",
+      "name": "Purplle",
+      "domain": "purplle.com",
+      "sector": "Consumer",
+      "subSector": "Beauty ecommerce",
+      "stage": "Late stage",
+      "city": "Mumbai",
+      "foundedYear": 2011,
+      "employeeRange": "1,000–5,000",
+      "description": "An online beauty and personal care retailer with private labels and an omnichannel presence, focused on value-conscious Indian shoppers.",
+      "tags": ["beauty", "ecommerce", "D2C", "consumer", "retail"],
+      "website": "https://www.purplle.com",
+      "careersUrl": "https://www.purplle.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Purplle",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Manish Taneja",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Purplle to build a beauty retail platform for Bharat, with a portfolio of data-led private labels.",
+          "education": ["IIT Delhi · B.Tech"],
+          "priorCompanies": [],
+          "skills": ["ecommerce", "beauty", "consumer", "private label"],
+          "interests": ["consumer", "beauty", "ecommerce", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.purplle.com/about-us"
+        },
+        {
+          "name": "Rahul Dash",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Purplle and leads operations, category management and brand partnerships.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "category", "ecommerce", "consumer"],
+          "interests": ["consumer", "beauty", "ecommerce", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.purplle.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "nykaa",
+      "name": "Nykaa",
+      "domain": "nykaa.com",
+      "sector": "Consumer",
+      "subSector": "Beauty ecommerce",
+      "stage": "Public",
+      "city": "Mumbai",
+      "foundedYear": 2012,
+      "employeeRange": "5,000–10,000",
+      "description": "India's leading beauty and fashion ecommerce company, combining content, community and a large omnichannel retail network.",
+      "tags": ["beauty", "fashion", "ecommerce", "content", "consumer"],
+      "website": "https://www.nykaa.com",
+      "careersUrl": "https://www.nykaa.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nykaa",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Falguni Nayar",
+          "role": "Founder & CEO",
+          "bio": "Founded Nykaa after a career in investment banking. Built a beauty retail business around content, trust and discovery.",
+          "education": ["Sydenham College · B.Com", "IIM Ahmedabad · MBA"],
+          "priorCompanies": ["Kotak Investment Banking"],
+          "skills": ["consumer", "retail", "brand", "scaling"],
+          "interests": ["consumer", "beauty", "ecommerce", "AI"],
+          "languages": ["English", "Hindi", "Gujarati"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Falguni_Nayar"
+        }
+      ]
+    }
+  ]
+}

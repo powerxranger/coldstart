@@ -1,0 +1,344 @@
+{
+  "startups": [
+    {
+      "slug": "innovaccer",
+      "name": "Innovaccer",
+      "domain": "innovaccer.com",
+      "sector": "Healthtech",
+      "subSector": "Healthcare data",
+      "stage": "Late stage",
+      "city": "Noida",
+      "foundedYear": 2014,
+      "employeeRange": "1,000–5,000",
+      "description": "A healthcare data platform that unifies patient records and workflows for providers and payers, with a growing AI copilot suite.",
+      "tags": ["healthcare", "data", "AI", "interoperability", "enterprise"],
+      "website": "https://innovaccer.com",
+      "careersUrl": "https://innovaccer.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Innovaccer",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Abhinav Shashank",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Innovaccer to make healthcare data usable across systems. Previously worked on analytics and public health projects.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["healthcare", "data", "enterprise sales", "AI"],
+          "interests": ["health", "AI", "data", "enterprise software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://innovaccer.com/about-us"
+        },
+        {
+          "name": "Kanav Hasija",
+          "role": "Co-founder & Chief Product Officer",
+          "bio": "Co-founded Innovaccer and leads product strategy across its healthcare data and AI products.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["product", "healthcare", "data", "AI"],
+          "interests": ["health", "AI", "product", "enterprise software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://innovaccer.com/about-us"
+        },
+        {
+          "name": "Sandeep Gupta",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Innovaccer and leads operations and customer delivery for health systems.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "healthcare", "customer success", "data"],
+          "interests": ["health", "AI", "operations", "enterprise software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://innovaccer.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "practo",
+      "name": "Practo",
+      "domain": "practo.com",
+      "sector": "Healthtech",
+      "subSector": "Doctor discovery",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2008,
+      "employeeRange": "1,000–5,000",
+      "description": "A healthcare platform for doctor discovery, online consultations, clinic management and diagnostic bookings across India and international markets.",
+      "tags": ["healthcare", "telemedicine", "SaaS", "consumer", "clinics"],
+      "website": "https://www.practo.com",
+      "careersUrl": "https://www.practo.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Practo",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Shashank ND",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Practo as an engineering student to make healthcare access simpler. Built it into one of India's largest digital health platforms.",
+          "education": ["NIT Surathkal · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["healthcare", "product", "consumer", "scaling"],
+          "interests": ["health", "AI", "consumer", "SaaS"],
+          "languages": ["English", "Hindi", "Kannada"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Practo"
+        },
+        {
+          "name": "Abhinav Lal",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Practo and leads engineering for its healthcare marketplace and practice management software.",
+          "education": ["NIT Surathkal · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["engineering", "healthcare", "product", "data"],
+          "interests": ["health", "AI", "developer tools", "SaaS"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Practo"
+        }
+      ]
+    },
+    {
+      "slug": "healthifyme",
+      "name": "HealthifyMe",
+      "domain": "healthifyme.com",
+      "sector": "Healthtech",
+      "subSector": "Digital fitness",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2012,
+      "employeeRange": "500–1,000",
+      "description": "A digital health app combining calorie tracking, fitness coaching and AI-powered nutrition guidance for Indian lifestyles.",
+      "tags": ["fitness", "nutrition", "AI", "consumer", "health coaching"],
+      "website": "https://www.healthifyme.com",
+      "careersUrl": "https://www.healthifyme.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/HealthifyMe",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Tushar Vashisht",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded HealthifyMe after his own weight-loss journey and time at the World Bank. Focused on making healthy living practical for Indians.",
+          "education": [],
+          "priorCompanies": ["World Bank"],
+          "skills": ["consumer", "health", "product", "growth"],
+          "interests": ["health", "AI", "consumer", "nutrition"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/HealthifyMe"
+        },
+        {
+          "name": "Mathew Cherian",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded HealthifyMe and leads its engineering and data science teams, including its nutrition AI.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["engineering", "data science", "AI", "health"],
+          "interests": ["health", "AI", "consumer", "data"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.healthifyme.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "curefit",
+      "name": "Cure.fit",
+      "domain": "cure.fit",
+      "sector": "Healthtech",
+      "subSector": "Fitness & wellness",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2016,
+      "employeeRange": "5,000–10,000",
+      "description": "An integrated health and wellness platform spanning Cult.fit gyms, online fitness classes, mental health and diagnostics.",
+      "tags": ["fitness", "wellness", "consumer", "gyms", "AI"],
+      "website": "https://www.cure.fit",
+      "careersUrl": "https://www.cure.fit/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Curefit",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Mukesh Bansal",
+          "role": "Co-founder",
+          "bio": "Founded Myntra before co-founding Cure.fit. Brings deep consumer internet experience to fitness and wellness.",
+          "education": ["IIT Kanpur · B.Tech Computer Science"],
+          "priorCompanies": ["Myntra"],
+          "skills": ["consumer", "scaling", "brand", "product"],
+          "interests": ["health", "consumer", "AI", "fitness"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Mukesh_Bansal"
+        },
+        {
+          "name": "Ankit Nagori",
+          "role": "Co-founder",
+          "bio": "Co-founded Cure.fit after leading categories at Flipkart. Focused on making fitness and preventive health accessible.",
+          "education": ["IIT Delhi · B.Tech Computer Science"],
+          "priorCompanies": ["Flipkart"],
+          "skills": ["operations", "consumer", "marketplaces", "growth"],
+          "interests": ["health", "consumer", "fitness", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Curefit"
+        }
+      ]
+    },
+    {
+      "slug": "physicswallah",
+      "name": "PhysicsWallah",
+      "domain": "pw.live",
+      "sector": "Edtech",
+      "subSector": "Test preparation",
+      "stage": "Public",
+      "city": "Noida",
+      "foundedYear": 2016,
+      "employeeRange": "5,000–10,000",
+      "description": "An affordable online and offline learning platform for JEE, NEET and school exams, built around teacher-led video content and a large YouTube audience.",
+      "tags": ["edtech", "test prep", "consumer", "vernacular", "AI"],
+      "website": "https://www.pw.live",
+      "careersUrl": "https://www.pw.live/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/PhysicsWallah",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Alakh Pandey",
+          "role": "Founder & CEO",
+          "bio": "Built PhysicsWallah from a YouTube teaching channel into one of India's most trusted affordable edtech brands.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["teaching", "content", "community", "brand"],
+          "interests": ["education", "AI", "consumer", "vernacular"],
+          "languages": ["English", "Hindi"],
+          "hometown": "Prayagraj, Uttar Pradesh",
+          "sourceUrl": "https://en.wikipedia.org/wiki/PhysicsWallah"
+        },
+        {
+          "name": "Prateek Maheshwari",
+          "role": "Co-founder",
+          "bio": "Co-founded PhysicsWallah and leads business strategy, operations and its expansion into offline learning centers.",
+          "education": ["IIT BHU · B.Tech"],
+          "priorCompanies": [],
+          "skills": ["operations", "strategy", "edtech", "scaling"],
+          "interests": ["education", "consumer", "AI", "vernacular"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/PhysicsWallah"
+        }
+      ]
+    },
+    {
+      "slug": "unacademy",
+      "name": "Unacademy",
+      "domain": "unacademy.com",
+      "sector": "Edtech",
+      "subSector": "Test preparation",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "employeeRange": "1,000–5,000",
+      "description": "An online learning platform connecting educators with learners preparing for competitive exams, government jobs and professional courses.",
+      "tags": ["edtech", "test prep", "creators", "consumer", "live classes"],
+      "website": "https://unacademy.com",
+      "careersUrl": "https://unacademy.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Unacademy",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Gaurav Munjal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Unacademy after building a popular YouTube education channel. Focused on making quality educators accessible at scale.",
+          "education": ["NMIMS Mumbai · B.Tech"],
+          "priorCompanies": [],
+          "skills": ["consumer", "edtech", "growth", "brand"],
+          "interests": ["education", "AI", "consumer", "creators"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Unacademy"
+        },
+        {
+          "name": "Roman Saini",
+          "role": "Co-founder",
+          "bio": "Co-founded Unacademy after clearing the UPSC exam at 22. Leads educator partnerships and content strategy.",
+          "education": ["AIIMS Delhi · MBBS"],
+          "priorCompanies": ["IAS"],
+          "skills": ["content", "teaching", "community", "edtech"],
+          "interests": ["education", "AI", "consumer", "vernacular"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Roman_Saini"
+        }
+      ]
+    },
+    {
+      "slug": "scaler",
+      "name": "Scaler",
+      "domain": "scaler.com",
+      "sector": "Edtech",
+      "subSector": "Tech upskilling",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2019,
+      "employeeRange": "1,000–5,000",
+      "description": "A tech upskilling and placement platform for software engineers, combining live cohorts, mentors and a career services team.",
+      "tags": ["edtech", "upskilling", "software engineering", "careers", "AI"],
+      "website": "https://www.scaler.com",
+      "careersUrl": "https://www.scaler.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scaler_(company)",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Abhimanyu Saxena",
+          "role": "Co-founder",
+          "bio": "Co-founded Scaler after building InterviewBit. Focused on deep tech education and outcome-linked learning.",
+          "education": ["IIIT Hyderabad · B.Tech Computer Science"],
+          "priorCompanies": ["InterviewBit"],
+          "skills": ["edtech", "engineering", "product", "careers"],
+          "interests": ["education", "AI", "developer tools", "careers"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Scaler_(company)"
+        },
+        {
+          "name": "Anshuman Singh",
+          "role": "Co-founder",
+          "bio": "Co-founded Scaler and previously worked at Facebook. Leads curriculum and engineering education design.",
+          "education": ["IIIT Hyderabad · B.Tech Computer Science"],
+          "priorCompanies": ["Facebook"],
+          "skills": ["engineering", "curriculum", "edtech", "mentoring"],
+          "interests": ["education", "AI", "developer tools", "software engineering"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Scaler_(company)"
+        }
+      ]
+    },
+    {
+      "slug": "upgrad",
+      "name": "upGrad",
+      "domain": "upgrad.com",
+      "sector": "Edtech",
+      "subSector": "Higher education",
+      "stage": "Late stage",
+      "city": "Mumbai",
+      "foundedYear": 2015,
+      "employeeRange": "5,000–10,000",
+      "description": "An online higher education company offering degrees, certifications and executive programs in partnership with universities.",
+      "tags": ["edtech", "higher education", "online degrees", "upskilling", "AI"],
+      "website": "https://www.upgrad.com",
+      "careersUrl": "https://www.upgrad.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/UpGrad",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Ronnie Screwvala",
+          "role": "Co-founder & Chairperson",
+          "bio": "Media and entertainment entrepreneur who co-founded upGrad to build lifelong learning at scale.",
+          "education": ["Sydenham College · B.Com"],
+          "priorCompanies": ["UTV", "Disney India"],
+          "skills": ["brand", "strategy", "media", "scaling"],
+          "interests": ["education", "AI", "media", "consumer"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Ronnie_Screwvala"
+        },
+        {
+          "name": "Mayank Kumar",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded upGrad and leads its global expansion, university partnerships and AI-led learning products.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["edtech", "strategy", "operations", "partnerships"],
+          "interests": ["education", "AI", "consumer", "careers"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.upgrad.com/about-us"
+        }
+      ]
+    }
+  ]
+}

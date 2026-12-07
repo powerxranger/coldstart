@@ -1,0 +1,37 @@
+ARJUN MEHTA
+Full-stack engineer · Bengaluru, India
+arjun.mehta@example.com · github.com/arjunmehta · linkedin.com/in/arjunmehta
+
+SUMMARY
+Full-stack engineer with three years of experience building developer tools and
+AI-assisted workflows. I like small teams, fast feedback loops, and products
+that make technical work less tedious.
+
+EXPERIENCE
+Nudge Labs — Software Engineer (2024–2026)
+- Built a TypeScript event pipeline that processed 2M+ webhook deliveries a day.
+- Led the migration from a monolith to three services without downtime.
+- Shipped an LLM-assisted changelog generator used by 400 teams.
+
+Frameworks — Frontend Intern (2023)
+- Rebuilt the onboarding flow in React and cut drop-off by 18%.
+- Added end-to-end tests with Playwright for the billing dashboard.
+
+PROJECTS
+Postgres Buddy — an open-source Postgres query explainer with a React UI and a
+FastAPI backend. 1.2k GitHub stars.
+Sprint Notes — a CLI that turns pull requests into weekly summaries using the
+OpenAI API.
+
+EDUCATION
+BITS Pilani — B.E. Computer Science, 2019–2023
+
+SKILLS
+TypeScript, Python, React, Next.js, Node.js, Postgres, Redis, Docker, AWS,
+LLM APIs, RAG, Playwright
+
+INTERESTS
+Developer tools, AI products, SaaS, open source
+
+LANGUAGES
+English, Hindi

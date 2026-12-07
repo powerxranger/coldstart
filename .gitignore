@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -29,9 +27,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files - .env holds secrets and must never be committed.
+.env
+.env*.local
+!.env.example
+
+# local SQLite database and generated test artifacts
+/prisma/dev.db
+/prisma/dev.db-journal
+/prisma/demo.db-journal
+/data/outbox
+/public/screenshots/*.png
 
 # vercel
 .vercel

@@ -1,0 +1,167 @@
+﻿generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  sessionKey         String   @unique
+  name               String?
+  email              String?
+  headline           String?
+  location           String?
+  summary            String?
+  links              String   @default("{}")
+  education          String   @default("[]")
+  experiences        String   @default("[]")
+  projects           String   @default("[]")
+  skills             String   @default("[]")
+  interests          String   @default("[]")
+  languages          String   @default("[]")
+  hometown           String?
+  schools            String   @default("[]")
+  answers            String   @default("{}")
+  targetRoles        String   @default("[]")
+  targetSectors      String   @default("[]")
+  targetCities       String   @default("[]")
+  targetStages       String   @default("[]")
+  rawCvText          String?
+  resumePath         String?
+  resumeFileName     String?
+  resumeData         String?
+  onboardingComplete Boolean  @default(false)
+  isDemo             Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  matches            Match[]
+  drafts             EmailDraft[]
+}
+
+model Startup {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  name           String
+  domain         String   @unique
+  sector         String
+  subSector      String?
+  stage          String
+  city           String
+  foundedYear    Int?
+  employeeRange  String?
+  description    String
+  tags           String   @default("[]")
+  website        String
+  careersUrl     String?
+  linkedinUrl    String?
+  sourceUrl      String
+  sourceName     String
+  lastVerifiedAt DateTime @default(now())
+  people         Person[]
+}
+
+model Person {
+  id             String   @id @default(cuid())
+  startupId      String
+  startup        Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  slug           String   @unique
+  name           String
+  role           String
+  bio            String?
+  linkedinUrl    String?
+  education      String   @default("[]")
+  priorCompanies String   @default("[]")
+  skills         String   @default("[]")
+  interests      String   @default("[]")
+  languages      String   @default("[]")
+  hometown       String?
+  sourceUrl      String
+  lastVerifiedAt DateTime @default(now())
+  emailCandidates EmailCandidate[]
+  matches        Match[]
+  drafts         EmailDraft[]
+}
+
+model EmailCandidate {
+  id         String    @id @default(cuid())
+  personId   String
+  person     Person    @relation(fields: [personId], references: [id], onDelete: Cascade)
+  address    String
+  pattern    String
+  status     String    @default("guessed")
+  confidence Float     @default(0.2)
+  provider   String?
+  checkedAt  DateTime?
+  @@unique([personId, address])
+  @@index([personId])
+}
+
+model Match {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  personId   String
+  person     Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+  score      Float
+  connection String
+  reasons    String   @default("[]")
+  breakdown  String   @default("{}")
+  createdAt  DateTime @default(now())
+  @@unique([userId, personId])
+  @@index([userId, score])
+}
+
+model EmailDraft {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  personId           String
+  person             Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+  subject            String
+  body               String
+  connectionSentence String?
+  usedSignalIds      String   @default("[]")
+  groundedFacts      String   @default("[]")
+  status             String   @default("draft")
+  intendedRecipient  String?
+  testRecipient      String?
+  testPreviewUrl     String?
+  editedByUser       Boolean  @default(false)
+  model              String?
+  tokens             Int?
+  latencyMs          Int?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  events             OutreachEvent[]
+  @@index([userId, status])
+  @@index([personId])
+}
+
+model OutreachEvent {
+  id        String     @id @default(cuid())
+  draftId   String
+  draft     EmailDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  type      String
+  meta      String     @default("{}")
+  createdAt DateTime   @default(now())
+  @@index([draftId])
+}
+
+model AiRun {
+  id        String   @id @default(cuid())
+  kind      String
+  model     String?
+  inputHash String
+  output    String?
+  status    String
+  tokensIn  Int?
+  tokensOut Int?
+  latencyMs Int?
+  error     String?
+  createdAt DateTime @default(now())
+  @@index([inputHash])
+}
+

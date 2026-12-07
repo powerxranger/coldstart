@@ -1,0 +1,335 @@
+{
+  "startups": [
+    {
+      "slug": "postman",
+      "name": "Postman",
+      "domain": "postman.com",
+      "sector": "SaaS",
+      "subSector": "Developer tools",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2014,
+      "employeeRange": "1,000–5,000",
+      "description": "An API platform used by millions of developers to build, test, document and monitor APIs, with a strong open developer community.",
+      "tags": ["API", "developer tools", "testing", "collaboration", "AI"],
+      "website": "https://www.postman.com",
+      "careersUrl": "https://www.postman.com/company/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Postman_(software)",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Abhinav Asthana",
+          "role": "Co-founder & CEO",
+          "bio": "Built Postman as a side project while working in Bengaluru, then grew it into one of India's most successful developer-first companies.",
+          "education": ["BITS Pilani · B.E. Computer Science"],
+          "priorCompanies": ["Yahoo", "Anideo"],
+          "skills": ["developer tools", "APIs", "product", "community"],
+          "interests": ["developer tools", "AI", "open source", "SaaS"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Postman_(software)"
+        },
+        {
+          "name": "Ankit Sobti",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Postman and leads engineering. Previously worked on large-scale web and API systems.",
+          "education": ["BITS Pilani · B.E. Computer Science"],
+          "priorCompanies": ["Yahoo", "Anideo"],
+          "skills": ["engineering", "APIs", "infrastructure", "developer tools"],
+          "interests": ["developer tools", "AI", "open source", "SaaS"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Postman_(software)"
+        },
+        {
+          "name": "Abhijit Kane",
+          "role": "Co-founder",
+          "bio": "Co-founded Postman and has led product and growth initiatives across its developer platform.",
+          "education": ["BITS Pilani · B.E. Computer Science"],
+          "priorCompanies": ["Yahoo"],
+          "skills": ["product", "growth", "developer tools", "APIs"],
+          "interests": ["developer tools", "AI", "SaaS", "community"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Postman_(software)"
+        }
+      ]
+    },
+    {
+      "slug": "wingify",
+      "name": "Wingify",
+      "domain": "vwo.com",
+      "sector": "SaaS",
+      "subSector": "Marketing technology",
+      "stage": "Acquired",
+      "city": "Delhi",
+      "foundedYear": 2009,
+      "employeeRange": "200–500",
+      "description": "Bootstrapped maker of VWO, a leading A/B testing and conversion optimization platform used by thousands of brands worldwide.",
+      "tags": ["A/B testing", "marketing", "SaaS", "bootstrapped", "analytics"],
+      "website": "https://vwo.com",
+      "careersUrl": "https://vwo.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wingify",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Paras Chopra",
+          "role": "Founder & Chairman",
+          "bio": "Bootstrapped Wingify to $50M ARR before its acquisition, and now runs Lossfunk, an AI research lab. DTU gold medallist with a machine learning background.",
+          "education": ["Delhi Technological University (DTU) · B.E. Biotechnology · 2008"],
+          "priorCompanies": ["Aspiring Minds", "Grail Research"],
+          "skills": ["machine learning", "marketing", "SaaS", "writing"],
+          "interests": ["AI", "SaaS", "developer tools", "psychology"],
+          "languages": ["English", "Hindi"],
+          "hometown": "Delhi",
+          "sourceUrl": "https://vwo.com/blog/author/paraschopra"
+        },
+        {
+          "name": "Sparsh Gupta",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Wingify and became CEO in 2018. Previously built software in London and studied computer science at Oxford.",
+          "education": ["University of Oxford · M.Sc. Computer Science"],
+          "priorCompanies": [],
+          "skills": ["engineering", "SaaS", "product", "leadership"],
+          "interests": ["SaaS", "AI", "developer tools", "marketing"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://vwo.com/about"
+        }
+      ]
+    },
+    {
+      "slug": "freshworks",
+      "name": "Freshworks",
+      "domain": "freshworks.com",
+      "sector": "SaaS",
+      "subSector": "Customer engagement",
+      "stage": "Public",
+      "city": "Chennai",
+      "foundedYear": 2010,
+      "employeeRange": "5,000–10,000",
+      "description": "A global SaaS company building customer support, CRM, IT service and marketing software for small and mid-sized businesses.",
+      "tags": ["CRM", "customer support", "SaaS", "ITSM", "AI"],
+      "website": "https://www.freshworks.com",
+      "careersUrl": "https://www.freshworks.com/company/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Freshworks",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Girish Mathrubootham",
+          "role": "Founder",
+          "bio": "Started Freshworks after a customer support frustration at Zoho. Built one of India's first global SaaS companies to list on Nasdaq.",
+          "education": ["University of Madras · MBA"],
+          "priorCompanies": ["Zoho", "The Hindu"],
+          "skills": ["SaaS", "customer support", "product", "scaling"],
+          "interests": ["SaaS", "AI", "customer experience", "developer tools"],
+          "languages": ["English", "Tamil", "Hindi"],
+          "hometown": "Chennai, Tamil Nadu",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Freshworks"
+        },
+        {
+          "name": "Shan Krishnasamy",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Freshworks and led its engineering organization through global scale and its Nasdaq listing.",
+          "education": [],
+          "priorCompanies": ["Zoho"],
+          "skills": ["engineering", "SaaS", "cloud", "scaling"],
+          "interests": ["SaaS", "AI", "developer tools", "cloud"],
+          "languages": ["English", "Tamil"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Freshworks"
+        }
+      ]
+    },
+    {
+      "slug": "zoho",
+      "name": "Zoho",
+      "domain": "zoho.com",
+      "sector": "SaaS",
+      "subSector": "Business software",
+      "stage": "Bootstrapped",
+      "city": "Chennai",
+      "foundedYear": 1996,
+      "employeeRange": "10,000+",
+      "description": "A bootstrapped software giant offering 50+ business apps, from CRM and email to accounting and HR, with a strong rural hiring philosophy.",
+      "tags": ["SaaS", "CRM", "bootstrapped", "business software", "rural hiring"],
+      "website": "https://www.zoho.com",
+      "careersUrl": "https://www.zoho.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zoho_Corporation",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Sridhar Vembu",
+          "role": "Founder & CEO",
+          "bio": "Founded Zoho as AdventNet and built it into a profitable global software company without outside capital. Known for rural offices and long-term thinking.",
+          "education": ["IIT Madras · B.Tech Electrical Engineering", "Princeton University · PhD"],
+          "priorCompanies": ["Qualcomm"],
+          "skills": ["engineering", "SaaS", "bootstrapping", "R&D"],
+          "interests": ["SaaS", "AI", "rural development", "business software"],
+          "languages": ["English", "Tamil", "Hindi"],
+          "hometown": "Thanjavur, Tamil Nadu",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Sridhar_Vembu"
+        }
+      ]
+    },
+    {
+      "slug": "browserstack",
+      "name": "BrowserStack",
+      "domain": "browserstack.com",
+      "sector": "SaaS",
+      "subSector": "Developer tools",
+      "stage": "Late stage",
+      "city": "Mumbai",
+      "foundedYear": 2011,
+      "employeeRange": "1,000–5,000",
+      "description": "A cloud testing platform that lets developers test websites and mobile apps on thousands of real browsers and devices.",
+      "tags": ["testing", "developer tools", "cloud", "mobile", "SaaS"],
+      "website": "https://www.browserstack.com",
+      "careersUrl": "https://www.browserstack.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/BrowserStack",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Ritesh Arora",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded BrowserStack after building a web testing tool for developers. Focused on a product-led, developer-first go-to-market.",
+          "education": ["IIT Bombay · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["developer tools", "product", "SaaS", "testing"],
+          "interests": ["developer tools", "AI", "SaaS", "open source"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/BrowserStack"
+        },
+        {
+          "name": "Nakul Aggarwal",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded BrowserStack and leads its engineering and cloud infrastructure for real-device testing at scale.",
+          "education": ["IIT Bombay · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["engineering", "cloud", "testing", "infrastructure"],
+          "interests": ["developer tools", "AI", "cloud", "SaaS"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/BrowserStack"
+        }
+      ]
+    },
+    {
+      "slug": "chargebee",
+      "name": "Chargebee",
+      "domain": "chargebee.com",
+      "sector": "SaaS",
+      "subSector": "Billing infrastructure",
+      "stage": "Late stage",
+      "city": "Chennai",
+      "foundedYear": 2011,
+      "employeeRange": "1,000–5,000",
+      "description": "Subscription billing and revenue management software that helps SaaS companies handle plans, invoicing, taxes and revenue recognition.",
+      "tags": ["billing", "subscriptions", "fintech infrastructure", "SaaS", "revenue"],
+      "website": "https://www.chargebee.com",
+      "careersUrl": "https://www.chargebee.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chargebee",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Krish Subramanian",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Chargebee to solve subscription billing pain for SaaS founders. Previously built and sold a SaaS product.",
+          "education": [],
+          "priorCompanies": ["Efficient Frontier"],
+          "skills": ["SaaS", "billing", "product", "founder sales"],
+          "interests": ["SaaS", "fintech", "AI", "developer tools"],
+          "languages": ["English", "Tamil", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Chargebee"
+        },
+        {
+          "name": "Rajaraman Santhanam",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Chargebee and leads operations, finance and customer success across global markets.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "finance", "SaaS", "customer success"],
+          "interests": ["SaaS", "fintech", "AI", "billing"],
+          "languages": ["English", "Tamil"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Chargebee"
+        }
+      ]
+    },
+    {
+      "slug": "hasura",
+      "name": "Hasura",
+      "domain": "hasura.io",
+      "sector": "SaaS",
+      "subSector": "Developer tools",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2017,
+      "employeeRange": "200–500",
+      "description": "An open-source GraphQL and data API platform that helps teams build and ship production APIs over their databases quickly.",
+      "tags": ["GraphQL", "developer tools", "open source", "data API", "AI"],
+      "website": "https://hasura.io",
+      "careersUrl": "https://hasura.io/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hasura",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Tanmai Gopal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Hasura to make building data APIs dramatically faster. Deeply involved in open source and developer education.",
+          "education": ["IIT Madras · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["developer tools", "GraphQL", "open source", "product"],
+          "interests": ["developer tools", "AI", "open source", "SaaS"],
+          "languages": ["English", "Hindi", "Tamil"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Hasura"
+        },
+        {
+          "name": "Rajoshi Ghosh",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Hasura and leads operations, people and developer community programs.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "community", "developer tools", "open source"],
+          "interests": ["developer tools", "AI", "open source", "community"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://hasura.io/about"
+        }
+      ]
+    },
+    {
+      "slug": "sarvam-ai",
+      "name": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "sector": "SaaS",
+      "subSector": "AI models",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2023,
+      "employeeRange": "200–500",
+      "description": "An Indian AI company building sovereign large language models, voice systems and language tools for Indic languages and enterprise use cases.",
+      "tags": ["AI", "LLM", "Indic languages", "voice", "enterprise"],
+      "website": "https://www.sarvam.ai",
+      "careersUrl": "https://www.sarvam.ai/careers",
+      "sourceUrl": "https://www.sarvam.ai/about",
+      "sourceName": "Company website",
+      "people": [
+        {
+          "name": "Vivek Raghavan",
+          "role": "Co-founder",
+          "bio": "Co-founded Sarvam AI after leading AI and data efforts at UIDAI and building large-scale public digital infrastructure.",
+          "education": [],
+          "priorCompanies": ["UIDAI", "Infosys"],
+          "skills": ["AI", "research", "data", "public infrastructure"],
+          "interests": ["AI", "LLM", "Indic languages", "developer tools"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.sarvam.ai/about"
+        },
+        {
+          "name": "Pratyush Kumar",
+          "role": "Co-founder",
+          "bio": "Co-founded Sarvam AI and works on efficient foundation models and applied AI research for Indian languages.",
+          "education": ["IIT Madras · PhD"],
+          "priorCompanies": ["Microsoft Research", "IIT Madras"],
+          "skills": ["AI", "research", "LLM", "efficiency"],
+          "interests": ["AI", "LLM", "research", "Indic languages"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.sarvam.ai/about"
+        }
+      ]
+    }
+  ]
+}

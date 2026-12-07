@@ -1,0 +1,343 @@
+{
+  "startups": [
+    {
+      "slug": "delhivery",
+      "name": "Delhivery",
+      "domain": "delhivery.com",
+      "sector": "Logistics",
+      "subSector": "Supply chain",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2011,
+      "employeeRange": "10,000+",
+      "description": "India's largest integrated logistics company, providing express parcel, freight, warehousing and supply chain services to businesses.",
+      "tags": ["logistics", "supply chain", "ecommerce", "freight", "AI"],
+      "website": "https://www.delhivery.com",
+      "careersUrl": "https://www.delhivery.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Delhivery",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Sahil Barua",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Delhivery after a stint at Bain. Built a technology-first logistics network across express, freight and warehousing.",
+          "education": ["NIT Karnataka · B.Tech", "IIM Bangalore · MBA"],
+          "priorCompanies": ["Bain & Company"],
+          "skills": ["logistics", "operations", "supply chain", "scaling"],
+          "interests": ["logistics", "AI", "supply chain", "enterprise software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Delhivery"
+        },
+        {
+          "name": "Mohit Tandon",
+          "role": "Co-founder",
+          "bio": "Co-founded Delhivery and has led network design, automation and large-scale operations across the company.",
+          "education": ["IIM Bangalore · MBA"],
+          "priorCompanies": ["Bain & Company"],
+          "skills": ["operations", "network design", "logistics", "automation"],
+          "interests": ["logistics", "AI", "supply chain", "robotics"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Delhivery"
+        }
+      ]
+    },
+    {
+      "slug": "shiprocket",
+      "name": "Shiprocket",
+      "domain": "shiprocket.in",
+      "sector": "Logistics",
+      "subSector": "Ecommerce shipping",
+      "stage": "Late stage",
+      "city": "Gurugram",
+      "foundedYear": 2017,
+      "employeeRange": "1,000–5,000",
+      "description": "A shipping and fulfillment platform that helps D2C brands compare couriers, manage warehousing and handle returns.",
+      "tags": ["logistics", "D2C", "shipping", "SMB", "fulfillment"],
+      "website": "https://www.shiprocket.in",
+      "careersUrl": "https://www.shiprocket.in/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shiprocket",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Saahil Goel",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Shiprocket to simplify logistics for small online sellers. Previously built and scaled consumer internet businesses.",
+          "education": [],
+          "priorCompanies": ["Delhivery"],
+          "skills": ["logistics", "SMB", "product", "scaling"],
+          "interests": ["logistics", "D2C", "SMB software", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.shiprocket.in/about-us"
+        },
+        {
+          "name": "Gautam Kapoor",
+          "role": "Co-founder",
+          "bio": "Co-founded Shiprocket and leads product and technology for its shipping and fulfillment stack.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["product", "engineering", "logistics", "SMB"],
+          "interests": ["logistics", "D2C", "developer tools", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.shiprocket.in/about-us"
+        },
+        {
+          "name": "Vishesh Khurana",
+          "role": "Co-founder",
+          "bio": "Co-founded Shiprocket and focuses on growth, partnerships and the seller ecosystem.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["growth", "partnerships", "logistics", "SMB"],
+          "interests": ["logistics", "D2C", "AI", "SMB software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.shiprocket.in/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "porter",
+      "name": "Porter",
+      "domain": "porter.in",
+      "sector": "Logistics",
+      "subSector": "On-demand logistics",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2014,
+      "employeeRange": "1,000–5,000",
+      "description": "An on-demand intra-city logistics marketplace connecting businesses and individuals with trucks, two-wheelers and drivers.",
+      "tags": ["logistics", "marketplace", "delivery", "trucks", "SMB"],
+      "website": "https://porter.in",
+      "careersUrl": "https://porter.in/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Porter_(company)",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Pranav Goel",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Porter to bring reliability and transparency to intra-city goods transport in India.",
+          "education": ["IIT Kharagpur · B.Tech"],
+          "priorCompanies": [],
+          "skills": ["logistics", "marketplaces", "operations", "product"],
+          "interests": ["logistics", "AI", "SMB software", "marketplaces"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://porter.in/about-us"
+        },
+        {
+          "name": "Uttam Digga",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Porter and leads operations, driver supply and city expansion.",
+          "education": ["IIT Kharagpur · B.Tech"],
+          "priorCompanies": [],
+          "skills": ["operations", "logistics", "supply", "expansion"],
+          "interests": ["logistics", "marketplaces", "AI", "SMB software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://porter.in/about-us"
+        },
+        {
+          "name": "Vikas Choudhary",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Porter and leads engineering for its dispatch, pricing and fleet management systems.",
+          "education": ["IIT Kharagpur · B.Tech"],
+          "priorCompanies": [],
+          "skills": ["engineering", "dispatch", "pricing", "logistics"],
+          "interests": ["logistics", "AI", "marketplaces", "developer tools"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://porter.in/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "cars24",
+      "name": "Cars24",
+      "domain": "cars24.com",
+      "sector": "Mobility",
+      "subSector": "Used cars",
+      "stage": "Late stage",
+      "city": "Gurugram",
+      "foundedYear": 2015,
+      "employeeRange": "5,000–10,000",
+      "description": "An online marketplace for buying and selling used cars, with inspection, financing and ownership transfer handled end to end.",
+      "tags": ["used cars", "marketplace", "financing", "consumer", "mobility"],
+      "website": "https://www.cars24.com",
+      "careersUrl": "https://www.cars24.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cars24",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Vikram Chopra",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Cars24 after working in investment banking and private equity. Focused on making used-car transactions transparent.",
+          "education": ["IIT Delhi · B.Tech", "Wharton · MBA"],
+          "priorCompanies": ["Sequoia Capital", "McKinsey & Company"],
+          "skills": ["marketplaces", "financing", "consumer", "scaling"],
+          "interests": ["mobility", "consumer", "fintech", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.cars24.com/about-us"
+        },
+        {
+          "name": "Mehul Agrawal",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Cars24 and leads operations, inspections and the company's omnichannel expansion.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "marketplaces", "consumer", "supply chain"],
+          "interests": ["mobility", "consumer", "AI", "fintech"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.cars24.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "spinny",
+      "name": "Spinny",
+      "domain": "spinny.com",
+      "sector": "Mobility",
+      "subSector": "Used cars",
+      "stage": "Late stage",
+      "city": "Gurugram",
+      "foundedYear": 2015,
+      "employeeRange": "1,000–5,000",
+      "description": "A full-stack used car platform offering inspected vehicles, financing and a money-back guarantee to consumers.",
+      "tags": ["used cars", "consumer", "marketplace", "financing", "mobility"],
+      "website": "https://www.spinny.com",
+      "careersUrl": "https://www.spinny.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spinny",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Niraj Singh",
+          "role": "Founder & CEO",
+          "bio": "Founded Spinny to make buying a used car as trusted as buying a new one, with a full-stack retail model.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["marketplaces", "consumer", "operations", "brand"],
+          "interests": ["mobility", "consumer", "AI", "fintech"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.spinny.com/about-us"
+        },
+        {
+          "name": "Mohit Gupta",
+          "role": "Co-founder",
+          "bio": "Co-founded Spinny after senior roles at Zomato and MakeMyTrip. Leads growth and consumer experience.",
+          "education": [],
+          "priorCompanies": ["Zomato", "MakeMyTrip"],
+          "skills": ["growth", "consumer", "marketplaces", "brand"],
+          "interests": ["mobility", "consumer", "AI", "marketplaces"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.spinny.com/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "ola-electric",
+      "name": "Ola Electric",
+      "domain": "olaelectric.com",
+      "sector": "Mobility",
+      "subSector": "Electric vehicles",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2017,
+      "employeeRange": "5,000–10,000",
+      "description": "An electric vehicle company building scooters, cells and charging infrastructure in India, spun out of Ola.",
+      "tags": ["EV", "scooters", "manufacturing", "mobility", "batteries"],
+      "website": "https://www.olaelectric.com",
+      "careersUrl": "https://www.olaelectric.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ola_Electric",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Bhavish Aggarwal",
+          "role": "Founder & CEO",
+          "bio": "Founded Ola and later Ola Electric. Focused on building India's EV manufacturing and cell technology capabilities.",
+          "education": ["IIT Bombay · B.Tech Computer Science"],
+          "priorCompanies": ["Microsoft Research"],
+          "skills": ["mobility", "manufacturing", "scaling", "product"],
+          "interests": ["mobility", "EV", "AI", "manufacturing"],
+          "languages": ["English", "Hindi", "Punjabi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Bhavish_Aggarwal"
+        }
+      ]
+    },
+    {
+      "slug": "ather-energy",
+      "name": "Ather Energy",
+      "domain": "atherenergy.com",
+      "sector": "Mobility",
+      "subSector": "Electric vehicles",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2013,
+      "employeeRange": "1,000–5,000",
+      "description": "An electric scooter manufacturer building smart vehicles, fast-charging networks and connected software experiences.",
+      "tags": ["EV", "scooters", "charging", "mobility", "manufacturing"],
+      "website": "https://www.atherenergy.com",
+      "careersUrl": "https://www.atherenergy.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ather_Energy",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Tarun Mehta",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Ather Energy as an IIT Madras student and built one of India's first smart electric scooter companies.",
+          "education": ["IIT Madras · B.Tech Mechanical Engineering"],
+          "priorCompanies": [],
+          "skills": ["hardware", "product", "manufacturing", "mobility"],
+          "interests": ["mobility", "EV", "AI", "climate"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Ather_Energy"
+        },
+        {
+          "name": "Swapnil Jain",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Ather and leads vehicle engineering, battery systems and connected software.",
+          "education": ["IIT Madras · B.Tech Mechanical Engineering"],
+          "priorCompanies": [],
+          "skills": ["engineering", "batteries", "hardware", "software"],
+          "interests": ["mobility", "EV", "AI", "climate"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Ather_Energy"
+        }
+      ]
+    },
+    {
+      "slug": "zetwerk",
+      "name": "Zetwerk",
+      "domain": "zetwerk.com",
+      "sector": "Manufacturing",
+      "subSector": "Contract manufacturing",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2017,
+      "employeeRange": "1,000–5,000",
+      "description": "A manufacturing marketplace connecting global companies with vetted suppliers for precision parts, components and capital goods.",
+      "tags": ["manufacturing", "supply chain", "B2B", "marketplace", "industrial"],
+      "website": "https://www.zetwerk.com",
+      "careersUrl": "https://www.zetwerk.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zetwerk",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Amrit Acharya",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Zetwerk to organize India's fragmented manufacturing supply base for global buyers.",
+          "education": [],
+          "priorCompanies": ["McKinsey & Company"],
+          "skills": ["manufacturing", "marketplaces", "supply chain", "strategy"],
+          "interests": ["manufacturing", "supply chain", "AI", "industrial software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.zetwerk.com/about-us"
+        },
+        {
+          "name": "Srinath Ramakkrushnan",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Zetwerk and leads supplier operations, quality and global delivery.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "supply chain", "quality", "manufacturing"],
+          "interests": ["manufacturing", "supply chain", "AI", "industrial software"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.zetwerk.com/about-us"
+        }
+      ]
+    }
+  ]
+}

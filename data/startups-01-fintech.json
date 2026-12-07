@@ -1,0 +1,301 @@
+{
+  "startups": [
+    {
+      "slug": "paytm",
+      "name": "Paytm",
+      "domain": "paytm.com",
+      "sector": "Fintech",
+      "subSector": "Payments",
+      "stage": "Public",
+      "city": "Noida",
+      "foundedYear": 2010,
+      "employeeRange": "10,000+",
+      "description": "India's largest digital payments platform, spanning QR payments, wallets, lending, insurance and merchant tools for over 300 million users.",
+      "tags": ["payments", "lending", "commerce", "AI", "financial inclusion"],
+      "website": "https://paytm.com",
+      "careersUrl": "https://paytm.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paytm",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Vijay Shekhar Sharma",
+          "role": "Founder & CEO",
+          "bio": "Built Paytm from a mobile value-added services company into India's defining payments platform. DTU alumnus and one of India's best-known founder-operators.",
+          "education": ["Delhi Technological University (DTU) · B.Tech Electronics & Communication · 1998"],
+          "priorCompanies": ["One97 Communications"],
+          "skills": ["payments", "scaling", "product", "fundraising"],
+          "interests": ["fintech", "AI", "financial inclusion", "commerce"],
+          "languages": ["English", "Hindi"],
+          "hometown": "Aligarh, Uttar Pradesh",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Vijay_Shekhar_Sharma"
+        }
+      ]
+    },
+    {
+      "slug": "zerodha",
+      "name": "Zerodha",
+      "domain": "zerodha.com",
+      "sector": "Fintech",
+      "subSector": "Investing",
+      "stage": "Bootstrapped",
+      "city": "Bengaluru",
+      "foundedYear": 2010,
+      "employeeRange": "1,000–5,000",
+      "description": "India's largest retail stockbroker, built as a bootstrapped, profit-first business with Kite, Coin and Varsity products.",
+      "tags": ["investing", "trading", "bootstrapped", "consumer", "education"],
+      "website": "https://zerodha.com",
+      "careersUrl": "https://zerodha.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zerodha",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Nithin Kamath",
+          "role": "Founder & CEO",
+          "bio": "Started trading at 17 and co-founded Zerodha after years of running a brokerage. Known for plain-spoken writing on markets and building a no-VC company.",
+          "education": [],
+          "priorCompanies": ["Kamath Associates"],
+          "skills": ["trading", "markets", "bootstrapping", "community"],
+          "interests": ["fintech", "investing", "education", "health"],
+          "languages": ["English", "Hindi", "Kannada"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Nithin_Kamath"
+        },
+        {
+          "name": "Nikhil Kamath",
+          "role": "Co-founder & CIO",
+          "bio": "Co-founded Zerodha and leads its investment arm. Started as a trader, now also backs founders through Gruhas and Rainmatter.",
+          "education": [],
+          "priorCompanies": ["Kamath Associates"],
+          "skills": ["investing", "capital allocation", "trading", "climate"],
+          "interests": ["fintech", "climate", "investing", "AI"],
+          "languages": ["English", "Hindi", "Kannada"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Nikhil_Kamath"
+        }
+      ]
+    },
+    {
+      "slug": "razorpay",
+      "name": "Razorpay",
+      "domain": "razorpay.com",
+      "sector": "Fintech",
+      "subSector": "Payments infrastructure",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2014,
+      "employeeRange": "1,000–5,000",
+      "description": "Full-stack payments and neobanking infrastructure for Indian businesses, from payment gateway and subscriptions to payroll and working capital.",
+      "tags": ["payments", "developer tools", "API", "SMB", "neobanking"],
+      "website": "https://razorpay.com",
+      "careersUrl": "https://razorpay.com/jobs",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Razorpay",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Harshil Mathur",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Razorpay after feeling the pain of accepting payments as a student startup. Focused on making money movement as simple as an API call.",
+          "education": ["IIT Roorkee · B.Tech Mechanical Engineering"],
+          "priorCompanies": [],
+          "skills": ["payments", "APIs", "developer experience", "product"],
+          "interests": ["fintech", "developer tools", "SMB software", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Razorpay"
+        },
+        {
+          "name": "Shashank Kumar",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Razorpay and leads engineering. Previously built products at enterprise software companies and cares deeply about developer-first infrastructure.",
+          "education": ["IIT Roorkee · B.Tech Computer Science"],
+          "priorCompanies": [],
+          "skills": ["engineering", "payments", "infrastructure", "security"],
+          "interests": ["fintech", "developer tools", "AI", "open source"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Razorpay"
+        }
+      ]
+    },
+    {
+      "slug": "cred",
+      "name": "CRED",
+      "domain": "cred.club",
+      "sector": "Fintech",
+      "subSector": "Credit & rewards",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2018,
+      "employeeRange": "1,000–5,000",
+      "description": "A members-only platform that rewards creditworthy Indians for paying bills on time, now spanning credit cards, lending, payments and commerce.",
+      "tags": ["credit", "rewards", "design", "consumer", "lending"],
+      "website": "https://cred.club",
+      "careersUrl": "https://careers.cred.club",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cred_(company)",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Kunal Shah",
+          "role": "Founder & CEO",
+          "bio": "Serial entrepreneur who previously founded Freecharge. Built CRED around trust, design and a high-trust credit community.",
+          "education": ["Narsee Monjee College · B.Com"],
+          "priorCompanies": ["Freecharge", "Paisabazaar"],
+          "skills": ["consumer products", "brand", "credit", "community"],
+          "interests": ["fintech", "consumer", "design", "credit"],
+          "languages": ["English", "Hindi", "Gujarati"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Kunal_Shah"
+        }
+      ]
+    },
+    {
+      "slug": "groww",
+      "name": "Groww",
+      "domain": "groww.in",
+      "sector": "Fintech",
+      "subSector": "Investing",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2016,
+      "employeeRange": "1,000–5,000",
+      "description": "A simple, mobile-first investing platform that made mutual funds, stocks and ETFs accessible to first-time Indian investors.",
+      "tags": ["investing", "mutual funds", "consumer", "mobile", "education"],
+      "website": "https://groww.in",
+      "careersUrl": "https://groww.in/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Groww",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Lalit Keshre",
+          "role": "Co-founder & CEO",
+          "bio": "Former Flipkart product leader who co-founded Groww to make investing understandable for the next 100 million Indians.",
+          "education": ["IIT Bombay · B.Tech Computer Science"],
+          "priorCompanies": ["Flipkart"],
+          "skills": ["product", "consumer", "investing", "growth"],
+          "interests": ["fintech", "investing", "education", "consumer"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Groww"
+        },
+        {
+          "name": "Harsh Jain",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Groww after building products at Flipkart. Leads operations and the company's push into new investment products.",
+          "education": ["IIT Bombay · B.Tech Computer Science"],
+          "priorCompanies": ["Flipkart"],
+          "skills": ["operations", "product", "investing", "growth"],
+          "interests": ["fintech", "consumer", "investing", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Groww"
+        }
+      ]
+    },
+    {
+      "slug": "coinswitch",
+      "name": "CoinSwitch",
+      "domain": "coinswitch.co",
+      "sector": "Fintech",
+      "subSector": "Crypto investing",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2017,
+      "employeeRange": "500–1,000",
+      "description": "India's largest crypto investing platform, simplifying access to 90+ crypto assets and now expanding into stocks and mutual funds with Lemonn.",
+      "tags": ["crypto", "investing", "consumer", "trading", "blockchain"],
+      "website": "https://coinswitch.co",
+      "careersUrl": "https://coinswitch.co/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/CoinSwitch",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Ashish Singhal",
+          "role": "Co-founder & CEO",
+          "bio": "Former Amazon engineer who co-founded CoinSwitch after building one of India's largest crypto aggregators. Focused on making investing simple and trustworthy.",
+          "education": ["Netaji Subhas University of Technology · B.E. Computer Science · 2011"],
+          "priorCompanies": ["Amazon", "Livspace", "Urban Tailor"],
+          "skills": ["engineering", "product", "crypto", "scaling"],
+          "interests": ["fintech", "crypto", "investing", "AI"],
+          "languages": ["English", "Hindi"],
+          "hometown": "Meerut, Uttar Pradesh",
+          "sourceUrl": "https://en.wikipedia.org/wiki/CoinSwitch"
+        },
+        {
+          "name": "Govind Soni",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded CoinSwitch with Ashish Singhal and Vimal Sagar Tiwari. Leads the engineering systems behind the crypto trading platform.",
+          "education": ["Netaji Subhas University of Technology · B.E. Computer Science"],
+          "priorCompanies": ["Amazon"],
+          "skills": ["engineering", "crypto", "infrastructure", "security"],
+          "interests": ["fintech", "crypto", "developer tools", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://coinswitch.co/about"
+        }
+      ]
+    },
+    {
+      "slug": "jupiter",
+      "name": "Jupiter",
+      "domain": "jupiter.money",
+      "sector": "Fintech",
+      "subSector": "Neobanking",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2019,
+      "employeeRange": "500–1,000",
+      "description": "A digital banking app that bundles savings, payments, credit and investments into one consumer-friendly money platform.",
+      "tags": ["neobanking", "savings", "credit", "consumer", "mobile"],
+      "website": "https://jupiter.money",
+      "careersUrl": "https://jupiter.money/careers",
+      "sourceUrl": "https://jupiter.money/about-us",
+      "sourceName": "Company website",
+      "people": [
+        {
+          "name": "Jitendra Gupta",
+          "role": "Founder & CEO",
+          "bio": "A payments veteran who founded Citrus Pay and later Jupiter. Has spent two decades building consumer financial products in India.",
+          "education": [],
+          "priorCompanies": ["Citrus Pay", "PayU"],
+          "skills": ["payments", "consumer", "banking", "product"],
+          "interests": ["fintech", "consumer", "AI", "credit"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://jupiter.money/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "phonepe",
+      "name": "PhonePe",
+      "domain": "phonepe.com",
+      "sector": "Fintech",
+      "subSector": "Payments",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "employeeRange": "5,000–10,000",
+      "description": "India's leading UPI payments app with a growing financial services stack spanning insurance, lending, mutual funds and merchant tools.",
+      "tags": ["UPI", "payments", "insurance", "lending", "consumer"],
+      "website": "https://www.phonepe.com",
+      "careersUrl": "https://www.phonepe.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/PhonePe",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Sameer Nigam",
+          "role": "Founder & CEO",
+          "bio": "Co-founded PhonePe after senior product roles at Flipkart and Myntra. Has led its expansion from UPI payments into financial services.",
+          "education": [],
+          "priorCompanies": ["Flipkart", "Myntra"],
+          "skills": ["product", "payments", "consumer", "scaling"],
+          "interests": ["fintech", "consumer", "insurance", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/PhonePe"
+        },
+        {
+          "name": "Rahul Chari",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded PhonePe and leads its engineering organization. Previously built large-scale payments and platform systems.",
+          "education": ["IIT Bombay · B.Tech Computer Science"],
+          "priorCompanies": ["Flipkart", "Myntra"],
+          "skills": ["engineering", "payments", "infrastructure", "scaling"],
+          "interests": ["fintech", "developer tools", "AI", "open source"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/PhonePe"
+        }
+      ]
+    }
+  ]
+}

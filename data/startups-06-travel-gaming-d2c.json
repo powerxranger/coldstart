@@ -1,0 +1,352 @@
+{
+  "startups": [
+    {
+      "slug": "easemytrip",
+      "name": "EaseMyTrip",
+      "domain": "easemytrip.com",
+      "sector": "Travel",
+      "subSector": "Online travel",
+      "stage": "Public",
+      "city": "Delhi",
+      "foundedYear": 2008,
+      "employeeRange": "1,000–5,000",
+      "description": "A profitable online travel platform known for zero-convenience-fee flight and hotel bookings, plus corporate and visa services.",
+      "tags": ["travel", "flights", "hotels", "consumer", "bootstrapped"],
+      "website": "https://www.easemytrip.com",
+      "careersUrl": "https://www.easemytrip.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/EaseMyTrip",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Nishant Pitti",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded EaseMyTrip and built it into one of India's few consistently profitable consumer travel businesses.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["travel", "consumer", "marketing", "operations"],
+          "interests": ["travel", "consumer", "AI", "fintech"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/EaseMyTrip"
+        },
+        {
+          "name": "Rikant Pitti",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded EaseMyTrip and leads business operations, supplier relationships and international expansion.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "travel", "supply", "partnerships"],
+          "interests": ["travel", "consumer", "AI", "logistics"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/EaseMyTrip"
+        }
+      ]
+    },
+    {
+      "slug": "ixigo",
+      "name": "Ixigo",
+      "domain": "ixigo.com",
+      "sector": "Travel",
+      "subSector": "Travel planning",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2007,
+      "employeeRange": "500–1,000",
+      "description": "A travel search and booking platform for trains, flights and buses, known for its vernacular content, alerts and price comparison.",
+      "tags": ["travel", "trains", "flights", "consumer", "AI"],
+      "website": "https://www.ixigo.com",
+      "careersUrl": "https://www.ixigo.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ixigo",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Aloke Bajpai",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Ixigo after working at Amadeus. Built a travel search product focused on Indian travellers and tier-2 markets.",
+          "education": ["IIT Kanpur · B.Tech", "INSEAD · MBA"],
+          "priorCompanies": ["Amadeus"],
+          "skills": ["travel", "product", "consumer", "search"],
+          "interests": ["travel", "consumer", "AI", "vernacular"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Ixigo"
+        },
+        {
+          "name": "Rajnish Kumar",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Ixigo and leads engineering for its search, recommendation and booking systems.",
+          "education": [],
+          "priorCompanies": ["Amadeus"],
+          "skills": ["engineering", "search", "travel", "data"],
+          "interests": ["travel", "AI", "developer tools", "consumer"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.ixigo.com/about"
+        }
+      ]
+    },
+    {
+      "slug": "oyo",
+      "name": "OYO",
+      "domain": "oyorooms.com",
+      "sector": "Travel",
+      "subSector": "Hospitality",
+      "stage": "Public",
+      "city": "Gurugram",
+      "foundedYear": 2013,
+      "employeeRange": "10,000+",
+      "description": "A global hotel and homestay chain that standardizes affordable accommodation through technology and operating processes.",
+      "tags": ["hospitality", "hotels", "travel", "consumer", "SMB"],
+      "website": "https://www.oyorooms.com",
+      "careersUrl": "https://www.oyorooms.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Oyo_Rooms",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Ritesh Agarwal",
+          "role": "Founder & CEO",
+          "bio": "Started OYO as a teenager and built it into a global budget hospitality network. Known for aggressive scaling and operating discipline.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["hospitality", "scaling", "operations", "consumer"],
+          "interests": ["travel", "consumer", "AI", "hospitality"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Ritesh_Agarwal"
+        }
+      ]
+    },
+    {
+      "slug": "zostel",
+      "name": "Zostel",
+      "domain": "zostel.com",
+      "sector": "Travel",
+      "subSector": "Hostels",
+      "stage": "Growth",
+      "city": "Delhi",
+      "foundedYear": 2013,
+      "employeeRange": "200–500",
+      "description": "India's largest backpacker hostel chain, operating a community-led network of hostels across India and abroad.",
+      "tags": ["hostels", "travel", "community", "consumer", "hospitality"],
+      "website": "https://www.zostel.com",
+      "careersUrl": "https://www.zostel.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zostel",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Paavan Nanda",
+          "role": "Co-founder",
+          "bio": "Co-founded Zostel to build a trusted backpacker hostel network and community for young Indian travellers.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["hospitality", "community", "brand", "operations"],
+          "interests": ["travel", "consumer", "community", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.zostel.com/about"
+        },
+        {
+          "name": "Dharamveer Singh Chauhan",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Zostel and leads hostel operations, expansion and its community-driven travel brand.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "hospitality", "community", "expansion"],
+          "interests": ["travel", "consumer", "community", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.zostel.com/about"
+        }
+      ]
+    },
+    {
+      "slug": "dream11",
+      "name": "Dream11",
+      "domain": "dream11.com",
+      "sector": "Gaming",
+      "subSector": "Fantasy sports",
+      "stage": "Late stage",
+      "city": "Mumbai",
+      "foundedYear": 2008,
+      "employeeRange": "1,000–5,000",
+      "description": "India's largest fantasy sports platform, letting users build teams around real cricket, football and kabaddi matches.",
+      "tags": ["gaming", "fantasy sports", "cricket", "consumer", "community"],
+      "website": "https://www.dream11.com",
+      "careersUrl": "https://www.dream11.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dream11",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Harsh Jain",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Dream11 and built it into India's biggest fantasy sports platform through cricket partnerships and product depth.",
+          "education": ["University of Pennsylvania · BSc Economics"],
+          "priorCompanies": [],
+          "skills": ["gaming", "consumer", "brand", "scaling"],
+          "interests": ["gaming", "sports", "consumer", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Dream11"
+        },
+        {
+          "name": "Bhavit Sheth",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Dream11 and leads operations, partnerships and the platform's expansion into new sports.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["operations", "gaming", "partnerships", "consumer"],
+          "interests": ["gaming", "sports", "consumer", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Dream11"
+        }
+      ]
+    },
+    {
+      "slug": "games24x7",
+      "name": "Games24x7",
+      "domain": "games24x7.com",
+      "sector": "Gaming",
+      "subSector": "Online gaming",
+      "stage": "Late stage",
+      "city": "Mumbai",
+      "foundedYear": 2006,
+      "employeeRange": "1,000–5,000",
+      "description": "An online gaming company behind RummyCircle and My11Circle, building skill-based games for Indian users.",
+      "tags": ["gaming", "rummy", "fantasy sports", "consumer", "AI"],
+      "website": "https://www.games24x7.com",
+      "careersUrl": "https://www.games24x7.com/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Games24x7",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Trivikraman Thampy",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Games24x7 and built it into one of India's largest online gaming companies across rummy and fantasy sports.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["gaming", "product", "consumer", "scaling"],
+          "interests": ["gaming", "consumer", "AI", "sports"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.games24x7.com/about"
+        },
+        {
+          "name": "Bhavin Pandya",
+          "role": "Co-founder",
+          "bio": "Co-founded Games24x7 and leads technology, analytics and game design across its portfolio.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["engineering", "analytics", "game design", "data"],
+          "interests": ["gaming", "AI", "consumer", "data"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.games24x7.com/about"
+        }
+      ]
+    },
+    {
+      "slug": "licious",
+      "name": "Licious",
+      "domain": "licious.in",
+      "sector": "Consumer",
+      "subSector": "Meat & seafood",
+      "stage": "Late stage",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "employeeRange": "1,000–5,000",
+      "description": "A D2C meat and seafood brand built on a cold-chain supply network, offering fresh, antibiotic-free products delivered to homes.",
+      "tags": ["D2C", "food", "meat", "supply chain", "consumer"],
+      "website": "https://www.licious.in",
+      "careersUrl": "https://www.licious.in/careers",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Licious",
+      "sourceName": "Wikipedia",
+      "people": [
+        {
+          "name": "Vivek Gupta",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Licious after a corporate career, building a branded meat supply chain for Indian households.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["supply chain", "D2C", "brand", "consumer"],
+          "interests": ["consumer", "food", "D2C", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Licious"
+        },
+        {
+          "name": "Abhay Hanjura",
+          "role": "Co-founder",
+          "bio": "Co-founded Licious and focuses on product, supply chain quality and category expansion.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["product", "supply chain", "quality", "D2C"],
+          "interests": ["consumer", "food", "D2C", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://en.wikipedia.org/wiki/Licious"
+        }
+      ]
+    },
+    {
+      "slug": "the-whole-truth",
+      "name": "The Whole Truth",
+      "domain": "thewholetruthfoods.com",
+      "sector": "Consumer",
+      "subSector": "Healthy foods",
+      "stage": "Growth",
+      "city": "Mumbai",
+      "foundedYear": 2019,
+      "employeeRange": "200–500",
+      "description": "A clean-label food brand making chocolate, protein bars and staples with short ingredient lists and transparent nutrition.",
+      "tags": ["D2C", "food", "health", "clean label", "consumer"],
+      "website": "https://www.thewholetruthfoods.com",
+      "careersUrl": "https://www.thewholetruthfoods.com/pages/careers",
+      "sourceUrl": "https://www.thewholetruthfoods.com/pages/about-us",
+      "sourceName": "Company website",
+      "people": [
+        {
+          "name": "Shashank Mehta",
+          "role": "Founder & CEO",
+          "bio": "Founded The Whole Truth after a personal health journey and a career in consumer brands. Known for direct, evidence-led marketing.",
+          "education": [],
+          "priorCompanies": ["Marico"],
+          "skills": ["brand", "D2C", "content", "product"],
+          "interests": ["consumer", "food", "health", "AI"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://www.thewholetruthfoods.com/pages/about-us"
+        }
+      ]
+    },
+    {
+      "slug": "dineout",
+      "name": "Dineout",
+      "domain": "dineout.co.in",
+      "sector": "Consumer",
+      "subSector": "Restaurant tech",
+      "stage": "Acquired",
+      "city": "Delhi",
+      "foundedYear": 2012,
+      "employeeRange": "200–500",
+      "description": "A restaurant reservation and dining rewards platform acquired by Swiggy, helping diners discover restaurants and save on bills.",
+      "tags": ["restaurants", "reservations", "dining", "consumer", "food"],
+      "website": "https://www.dineout.co.in",
+      "careersUrl": "https://www.dineout.co.in/careers",
+      "sourceUrl": "https://inc42.com/company/dineout/",
+      "sourceName": "Inc42 company profile",
+      "people": [
+        {
+          "name": "Ankit Mehrotra",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Dineout after careers in investment banking and analytics. DTU alumnus who built one of India's largest dining reservation platforms.",
+          "education": ["Delhi Technological University (DTU)"],
+          "priorCompanies": ["Deutsche Bank"],
+          "skills": ["consumer", "marketplaces", "restaurants", "growth"],
+          "interests": ["consumer", "food", "AI", "travel"],
+          "languages": ["English", "Hindi"],
+          "hometown": "Delhi",
+          "sourceUrl": "https://iqac.dtu.ac.in/ar/pdf/ar20-21.pdf"
+        },
+        {
+          "name": "Sahil Jain",
+          "role": "Co-founder",
+          "bio": "Co-founded Dineout and leads restaurant partnerships, city expansion and dining rewards.",
+          "education": [],
+          "priorCompanies": [],
+          "skills": ["partnerships", "operations", "consumer", "restaurants"],
+          "interests": ["consumer", "food", "AI", "marketplaces"],
+          "languages": ["English", "Hindi"],
+          "sourceUrl": "https://inc42.com/company/dineout/"
+        }
+      ]
+    }
+  ]
+}
