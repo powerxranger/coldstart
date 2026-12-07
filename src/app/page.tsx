@@ -72,9 +72,9 @@ const steps = [
 const guards = [
   {
     icon: Mail,
-    title: "A test recipient allowlist of one",
-    body: "If TEST_RECIPIENT is set, every test send must match it exactly. No CCs, no BCCs, no founder addresses.",
-    code: "to === process.env.TEST_RECIPIENT",
+    title: "Five test sends per workspace",
+    body: "Enough to try the flow from a couple of inboxes. Not enough to use the demo as a relay.",
+    code: "recentSends >= 5 → 429",
   },
   {
     icon: Lock,
@@ -105,7 +105,7 @@ const faqs = [
   },
   {
     q: "Can it send an email to a founder?",
-    a: "No. Coldstart is test-only by design: it sends only to the address you configure, and it blocks founder addresses and the target company's domain. Without SMTP it uses a sandbox preview. That is deliberate.",
+    a: "No. Coldstart is test-only by design: you type an inbox in the compose form, and founder addresses plus the target company's domain are rejected before a message is sent. Without SMTP it uses a sandbox preview. That is deliberate.",
   },
   {
     q: "Why Indian startups specifically?",

@@ -535,8 +535,8 @@ export function ComposeClient({
 
             <div className="mt-3 space-y-1.5">
               {[
-                "Only this address is allowed when TEST_RECIPIENT is set.",
-                "Generated founder addresses are rejected with a 403.",
+                "Any inbox works. It is prefixed [TEST] and logged separately.",
+                "Founder addresses from this profile are rejected with a 403.",
                 "The target company's domain is blocked outright.",
               ].map((line) => (
                 <div key={line} className="flex items-start gap-1.5 text-[10px] leading-relaxed text-ink/45">

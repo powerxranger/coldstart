@@ -79,10 +79,10 @@ export default async function SettingsPage() {
     },
     {
       key: "TEST_RECIPIENT",
-      label: "One-address allowlist",
+      label: "Default test address",
       status: Boolean(testRecipient),
-      statusLabel: testRecipient ? maskEmail(testRecipient) : "workspace email",
-      note: "When set, every test send must match this address exactly.",
+      statusLabel: testRecipient ? maskEmail(testRecipient) : "type it in the form",
+      note: "Optional. Pre-fills the owner's workspace; demo visitors type their own inbox.",
     },
     {
       key: "MILLIONVERIFIER_API_KEY",
@@ -130,11 +130,11 @@ export default async function SettingsPage() {
             active: smtpConfigured,
           },
           {
-            label: "Allowlist",
-            value: testRecipient ? "Locked" : "Workspace",
-            detail: testRecipient ? maskEmail(testRecipient) : "falls back to your email",
+            label: "Guardrails",
+            value: "2 + limit",
+            detail: "founder, domain, rate",
             icon: ShieldCheck,
-            active: Boolean(testRecipient),
+            active: true,
           },
           {
             label: "Verifier",
@@ -177,7 +177,7 @@ export default async function SettingsPage() {
               </div>
               <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-ink/50">
                 The interface never offers a founder as a recipient. Even if the request body is
-                edited by hand, four checks run before SMTP is reached. A failure means no
+                edited by hand, three checks run before SMTP is reached. A failure means no
                 message is sent.
               </p>
 
@@ -185,7 +185,7 @@ export default async function SettingsPage() {
                 {[
                   {
                     n: "01",
-                    title: "Generated founder addresses are rejected",
+                    title: "Founder addresses are rejected",
                     code: "founderAddresses.includes(to) → 403",
                   },
                   {
@@ -195,13 +195,8 @@ export default async function SettingsPage() {
                   },
                   {
                     n: "03",
-                    title: "The test recipient is an allowlist of one",
-                    code: "TEST_RECIPIENT && to !== TEST_RECIPIENT → 403",
-                  },
-                  {
-                    n: "04",
-                    title: "Real SMTP cannot run without an allowlist",
-                    code: "smtpConfigured() && !TEST_RECIPIENT → 400",
+                    title: "Five test sends per workspace per ten minutes",
+                    code: "recentSends >= 5 → 429",
                   },
                 ].map((check) => (
                   <div

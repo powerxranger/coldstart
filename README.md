@@ -20,7 +20,7 @@ Built by Krish Aggarwal for the Proofr internship assignment.
    labelled email candidates.
 4. **Write the email.** A 90 to 130 word template filled from facts, with one optional AI
    connection sentence. Everything is editable.
-5. **Send a test.** The only address the app will deliver to is your own, set in `TEST_RECIPIENT`.
+5. **Send a test.** Type any inbox; founder addresses and the company domain are rejected.
 6. **Track it.** Draft, test sent, sent manually, replied or archived, plus an event log and a JSON
    export.
 7. **Check the data.** `/data-health` shows coverage, source mix, MX results and the known gaps.
@@ -54,10 +54,9 @@ provider was used. The methodology doc covers the paid path and the cost per 1,0
 
 `POST /api/send-test` checks the recipient before SMTP is reached:
 
-1. If `TEST_RECIPIENT` is set, the address must match it exactly.
-2. Any address belonging to the target founder is rejected with `403`.
-3. Any address on the target company's domain is rejected with `403`.
-4. If SMTP is configured but `TEST_RECIPIENT` is empty, real sending is refused.
+1. Any address belonging to the target founder is rejected with `403`.
+2. Any address on the target company's domain is rejected with `403`.
+3. Five test sends are allowed per workspace per ten minutes, then `429`.
 
 Test subjects are prefixed `[TEST]` and logged as `test_sent`, never as outreach. The transport
 chain is Brevo SMTP, then the Ethereal sandbox with a preview link, then a local outbox file.
@@ -95,7 +94,7 @@ Copy `.env.example` to `.env`. Everything except `DATABASE_URL` is optional.
 | `OPENROUTER_MODEL` | Preferred free model, with fallbacks |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Brevo SMTP for real test sends |
 | `SMTP_FROM` | From address for test sends |
-| `TEST_RECIPIENT` | The single address test sends may go to |
+| `TEST_RECIPIENT` | Optional default that pre-fills the compose form for your own workspace |
 | `MILLIONVERIFIER_API_KEY` | Optional per-address verification |
 | `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata |
 

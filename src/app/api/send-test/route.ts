@@ -3,7 +3,7 @@ import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { ensureDraftForPerson } from "@/lib/drafts";
 import { emailToHtml } from "@/lib/email";
-import { sendTestEmail, smtpConfigured } from "@/lib/smtp";
+import { sendTestEmail } from "@/lib/smtp";
 
 export const maxDuration = 60;
 
@@ -67,7 +67,6 @@ export async function POST(request: Request) {
     }
 
     const to = (body.to ?? "").trim().toLowerCase();
-    const testRecipient = process.env.TEST_RECIPIENT?.trim().toLowerCase() ?? "";
 
     if (!validEmail(to)) {
       return NextResponse.json(
@@ -76,7 +75,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Hard guard #1: never send to a founder address, even if someone edits the request.
+    // Guard #1: never send to a founder address, even if someone edits the request.
     const founderAddresses = (draft.person.emailCandidates ?? []).map((candidate) =>
       candidate.address.toLowerCase(),
     );
@@ -85,44 +84,43 @@ export async function POST(request: Request) {
         {
           ok: false,
           error:
-            "Blocked: this is a guessed founder address. Test sends are only allowed to your own inbox.",
+            "Blocked: that is a founder address from this profile. Test sends go to your own inbox, never to the person in the draft.",
         },
         { status: 403 },
       );
     }
 
-    // Hard guard #2: block the company's own domain outright.
+    // Guard #2: block the company's own domain outright.
     const domain = to.split("@")[1];
     if (domain === draft.person.startup.domain.toLowerCase()) {
       return NextResponse.json(
         {
           ok: false,
           error:
-            "Blocked: that address belongs to the target company. Coldstart only sends tests to you.",
+            "Blocked: that address belongs to the target company. Use a personal inbox for the test.",
         },
         { status: 403 },
       );
     }
 
-    // Hard guard #3: when a test recipient is configured, it is an allowlist of one.
-    if (testRecipient && to !== testRecipient) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: `Test sends are locked to ${testRecipient}. Change TEST_RECIPIENT in your environment to use another inbox.`,
-        },
-        { status: 403 },
-      );
-    }
-
-    if (smtpConfigured() && !testRecipient) {
+    // Guard #3: five test sends per workspace per ten minutes. Enough to try the
+    // flow from a few inboxes, not enough to use the demo as a relay.
+    const windowStart = new Date(Date.now() - 10 * 60 * 1000);
+    const recentSends = await prisma.outreachEvent.count({
+      where: {
+        type: "test_sent",
+        createdAt: { gte: windowStart },
+        draft: { userId: user.id },
+      },
+    });
+    if (recentSends >= 5) {
       return NextResponse.json(
         {
           ok: false,
           error:
-            "SMTP is configured but TEST_RECIPIENT is empty. Set TEST_RECIPIENT before enabling real sending.",
+            "That is five test sends in ten minutes. Wait a few minutes, or use the sandbox preview in the meantime.",
         },
-        { status: 400 },
+        { status: 429 },
       );
     }
 
@@ -199,7 +197,7 @@ export async function POST(request: Request) {
           ? "This went to an Ethereal test inbox. Open the preview link to inspect it; nothing reached a real inbox."
           : result.mode === "outbox"
             ? "No network transport was available, so a local preview was saved. Nothing left this machine."
-            : "Test email sent to your configured inbox.",
+            : `Test email sent to ${to}.`,
     });
   } catch (error) {
     return NextResponse.json(

@@ -35,7 +35,10 @@ export default async function ComposePage({
   if (!result) notFound();
 
   const { draft, match } = result;
-  const testRecipient = process.env.TEST_RECIPIENT?.trim() || user.email || "";
+  // Demo visitors type their own inbox. The owner's workspace gets a default.
+  const testRecipient = user.isDemo
+    ? ""
+    : process.env.TEST_RECIPIENT?.trim() || user.email || "";
 
   return (
     <div>
