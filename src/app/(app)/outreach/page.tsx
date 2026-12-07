@@ -106,7 +106,7 @@ export default async function OutreachPage() {
           <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
           <span>
             <strong className="font-semibold text-ink/70">Test sends never count as outreach.</strong>{" "}
-            The send route rejects founder addresses and the target company&apos;s domain.
+            They only go to your own inbox.
           </span>
         </span>
         <Link href="/settings" className="shrink-0 font-medium text-forest hover:text-saffron">

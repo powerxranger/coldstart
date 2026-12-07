@@ -26,8 +26,8 @@ export default function GlobalError({
           The workspace hit a snag.
         </h1>
         <p className="mt-3 text-[13px] leading-relaxed text-ink/55">
-          {error.message || "An unexpected error occurred."} No founder email was sent — the
-          send route is guarded separately.
+          {error.message || "An unexpected error occurred."} No founder email was sent. Test
+          mode only sends to your own inbox.
         </p>
         <div className="mt-6 flex gap-2">
           <Button onClick={reset}>

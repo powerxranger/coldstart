@@ -182,8 +182,8 @@ export function EmailCandidatePanel({
       <div className="mt-3 flex items-start gap-2 rounded-lg border border-clay/15 bg-clay/[0.045] px-3 py-2.5">
         <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-clay" />
         <p className="text-[10.5px] leading-relaxed text-ink/55">
-          Coldstart never sends to a founder in this build. The test-send route rejects these
-          addresses and the company domain server-side.
+          These are pattern guesses, not verified inboxes. Coldstart never uses them as the
+          recipient of a test send.
         </p>
       </div>
     </div>

@@ -198,7 +198,7 @@ export default async function PeoplePage({
           className="mt-4"
           icon={<Sparkles className="h-5 w-5" />}
           title="No founder matches those filters"
-          description="Try removing a filter or searching a broader term. The graph only contains Indian startups in this build."
+          description="Try removing a filter or searching a broader term. The graph only contains Indian startups from the sourced sample."
           action={
             <Link href="/people" className={buttonStyles({ variant: "secondary" })}>
               Reset filters

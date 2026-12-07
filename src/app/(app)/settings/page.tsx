@@ -105,7 +105,7 @@ export default async function SettingsPage() {
       <PageHeader
         eyebrow="Settings · guardrails"
         title="The boring parts, in the open."
-        description="What is configured, what happens when it is not, and the exact server-side checks that make this build safe to demo. Nothing here is a hidden toggle."
+        description="What is configured, what happens without it, and how test mode is enforced."
         actions={
           <a href="/api/export" className={buttonStyles({ variant: "secondary", size: "md" })}>
             <Download className="h-4 w-4" /> Export workspace

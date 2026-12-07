@@ -79,13 +79,13 @@ const guards = [
   {
     icon: Lock,
     title: "Founder addresses are rejected",
-    body: "Even if the request body is edited by hand, an address generated for a founder is refused before SMTP is reached.",
+    body: "Even if the request body is edited by hand, a generated founder address is refused before any email is sent.",
     code: "founderAddresses.includes(to) → 403",
   },
   {
     icon: ShieldCheck,
     title: "Company domains are blocked outright",
-    body: "The send route refuses anything on the target startup's own domain. The guard lives server-side, where it belongs.",
+    body: "Anything on the target startup's own domain is blocked before a test send leaves the app.",
     code: "to.endsWith(`@${startup.domain}`) → 403",
   },
 ];
@@ -105,7 +105,7 @@ const faqs = [
   },
   {
     q: "Can it send an email to a founder?",
-    a: "No. This build is test-only by design. The send route enforces a one-address allowlist, rejects generated founder addresses, and blocks the target company's domain. If SMTP is not configured, it falls back to an Ethereal sandbox or a local preview. That is a product decision, not a missing feature.",
+    a: "No. Coldstart is test-only by design: it sends only to the address you configure, and it blocks founder addresses and the target company's domain. Without SMTP it uses a sandbox preview. That is deliberate.",
   },
   {
     q: "Why Indian startups specifically?",
