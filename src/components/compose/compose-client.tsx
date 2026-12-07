@@ -65,7 +65,7 @@ export function ComposeClient({
 }) {
   const [subject, setSubject] = useState(draft.subject);
   const [body, setBody] = useState(draft.body);
-  const [to, setTo] = useState(defaultRecipient || profileEmail);
+  const [to, setTo] = useState(defaultRecipient);
   const [tab, setTab] = useState<"edit" | "preview">("edit");
   const [saving, setSaving] = useState(false);
   const [rewriting, setRewriting] = useState(false);
