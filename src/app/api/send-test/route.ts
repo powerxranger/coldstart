@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { ensureDraftForPerson } from "@/lib/drafts";
 import { emailToHtml } from "@/lib/email";
 import { sendTestEmail, smtpConfigured } from "@/lib/smtp";
 
@@ -17,20 +18,52 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as { draftId?: string; to?: string };
-    if (!body.draftId) {
+    const body = (await request.json()) as {
+      draftId?: string;
+      personId?: string;
+      personSlug?: string;
+      to?: string;
+      subject?: string;
+      body?: string;
+    };
+    if (!body.draftId && !body.personId && !body.personSlug) {
       return NextResponse.json({ ok: false, error: "Draft id required" }, { status: 400 });
     }
 
-    const draft = await prisma.emailDraft.findFirst({
-      where: { id: body.draftId, userId: user.id },
-      include: {
-        user: true,
-        person: { include: { startup: true, emailCandidates: true } },
-      },
-    });
+    let draft = body.draftId
+      ? await prisma.emailDraft.findFirst({
+          where: { id: body.draftId, userId: user.id },
+          include: {
+            person: { include: { startup: true, emailCandidates: true } },
+          },
+        })
+      : null;
+
+    if (!draft && (body.personSlug || body.personId)) {
+      const prepared = await ensureDraftForPerson(
+        user.id,
+        body.personSlug ?? body.personId!,
+      );
+      draft = prepared.draft;
+    }
+
     if (!draft) {
       return NextResponse.json({ ok: false, error: "Draft not found" }, { status: 404 });
+    }
+
+    // The request carries the live editor contents so a different warm instance
+    // still tests exactly what the user sees, not an older seeded draft.
+    if (body.subject || body.body) {
+      draft = await prisma.emailDraft.update({
+        where: { id: draft.id },
+        data: {
+          ...(body.subject ? { subject: body.subject.trim().slice(0, 240) } : {}),
+          ...(body.body ? { body: body.body.trim().slice(0, 12000) } : {}),
+        },
+        include: {
+          person: { include: { startup: true, emailCandidates: true } },
+        },
+      });
     }
 
     const to = (body.to ?? "").trim().toLowerCase();

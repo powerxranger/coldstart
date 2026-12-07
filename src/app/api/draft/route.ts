@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { ensureDraftForPerson } from "@/lib/drafts";
 import { toDraftView } from "@/lib/serialize";
 import type { GroundedFact } from "@/lib/types";
 import { parseJson } from "@/lib/utils";
@@ -15,18 +16,19 @@ export async function POST(request: Request) {
     const body = (await request.json()) as {
       draftId?: string;
       personId?: string;
+      personSlug?: string;
       subject?: string;
       body?: string;
       connectionSentence?: string;
     };
-    if (!body.draftId && !body.personId) {
+    if (!body.draftId && !body.personId && !body.personSlug) {
       return NextResponse.json(
         { ok: false, error: "A draft or person id is required." },
         { status: 400 },
       );
     }
 
-    const existing = body.draftId
+    let existing = body.draftId
       ? await prisma.emailDraft.findFirst({
           where: { id: body.draftId, userId: user.id },
           include: { person: { include: { startup: true, emailCandidates: true } } },
@@ -38,6 +40,16 @@ export async function POST(request: Request) {
             include: { person: { include: { startup: true, emailCandidates: true } } },
           })
         : null;
+
+    // A temporary Vercel instance may not have the draft that another warm
+    // instance rendered. Recreate it from the person reference instead of 404.
+    if (!existing && (body.personSlug || body.personId)) {
+      const prepared = await ensureDraftForPerson(
+        user.id,
+        body.personSlug ?? body.personId!,
+      );
+      existing = prepared.draft;
+    }
 
     if (!existing) {
       return NextResponse.json(

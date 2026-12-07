@@ -153,7 +153,10 @@ export async function ensureDemoUser(prisma: PrismaClient) {
   const existing = await prisma.user.findUnique({
     where: { sessionKey: DEMO_SESSION_KEY },
   });
-  if (existing) return existing;
+  if (existing) {
+    await ensureDemoDrafts(prisma, existing);
+    return existing;
+  }
 
   const user = await prisma.user.create({
     data: {
@@ -188,14 +191,33 @@ export async function ensureDemoUser(prisma: PrismaClient) {
     });
   }
 
-  const createdMatches = await prisma.match.findMany({
-    where: { userId: user.id },
-    orderBy: { score: "desc" },
-    take: 3,
-    include: { person: { include: { startup: true, emailCandidates: true } } },
-  });
+  await ensureDemoDrafts(prisma, user);
+  return user;
+}
 
-  for (const match of createdMatches) {
+/**
+ * The temporary Vercel demo runs on a per-instance SQLite copy. A draft created
+ * on demand exists only on the instance that rendered the page, so a save or
+ * rewrite routed to another warm instance used to return 404. Seeding every
+ * founder's draft keeps the demo stable across instances.
+ */
+async function ensureDemoDrafts(prisma: PrismaClient, user: { id: string }) {
+  const [matches, existingDrafts] = await Promise.all([
+    prisma.match.findMany({
+      where: { userId: user.id },
+      orderBy: { score: "desc" },
+      include: { person: { include: { startup: true, emailCandidates: true } } },
+    }),
+    prisma.emailDraft.findMany({
+      where: { userId: user.id },
+      select: { personId: true },
+    }),
+  ]);
+
+  const covered = new Set(existingDrafts.map((draft) => draft.personId));
+
+  for (const match of matches) {
+    if (covered.has(match.personId)) continue;
     const matchView: MatchView = {
       id: match.id,
       score: match.score,
@@ -219,8 +241,6 @@ export async function ensureDemoUser(prisma: PrismaClient) {
       },
     });
   }
-
-  return user;
 }
 
 let seedLock: Promise<unknown> | null = null;

@@ -4,11 +4,12 @@ import { computeMatch } from "./matching";
 import { profileFromUser, toPersonView } from "./serialize";
 import type { MatchView } from "./types";
 
-export async function ensureDraftForPerson(userId: string, personSlug: string) {
+export async function ensureDraftForPerson(userId: string, personRef: string) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new Error("User not found");
-  const person = await prisma.person.findUnique({
-    where: { slug: personSlug },
+  // The compose client passes a slug, but API fallbacks may only know the id.
+  const person = await prisma.person.findFirst({
+    where: { OR: [{ slug: personRef }, { id: personRef }] },
     include: { startup: true, emailCandidates: true },
   });
   if (!person) throw new Error("Person not found");

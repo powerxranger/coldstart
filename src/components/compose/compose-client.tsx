@@ -76,6 +76,7 @@ export function ComposeClient({
   const [result, setResult] = useState<TestResult | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const personRef = { personId: draft.person.id, personSlug: draft.person.slug };
   const preview = useMemo(() => emailToHtml(body), [body]);
   const words = useMemo(() => body.split(/\s+/).filter(Boolean).length, [body]);
   const connection = draft.connectionSentence ?? "";
@@ -101,7 +102,7 @@ export function ComposeClient({
       const response = await fetch("/api/draft", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ draftId: draft.id, subject, body }),
+        body: JSON.stringify({ draftId: draft.id, ...personRef, subject, body }),
       });
       const data = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !data.ok) throw new Error(data.error || "Could not save the draft.");
@@ -126,7 +127,7 @@ export function ComposeClient({
       const response = await fetch("/api/connection", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ draftId: draft.id }),
+        body: JSON.stringify({ draftId: draft.id, ...personRef, subject, body }),
       });
       const data = (await response.json()) as {
         ok?: boolean;
@@ -186,7 +187,13 @@ export function ComposeClient({
       const response = await fetch("/api/send-test", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ draftId: draft.id, to: to.trim() }),
+        body: JSON.stringify({
+          draftId: draft.id,
+          ...personRef,
+          to: to.trim(),
+          subject,
+          body,
+        }),
       });
       const data = (await response.json()) as {
         ok?: boolean;
