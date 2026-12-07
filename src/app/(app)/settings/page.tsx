@@ -2,13 +2,11 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
-  CircleAlert,
   Code2,
   Database,
   Download,
   KeyRound,
   Mail,
-  Send,
   ServerCog,
   ShieldCheck,
   Sparkles,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
@@ -32,12 +33,12 @@ export default function GlobalError({
           <Button onClick={reset}>
             <RefreshCw className="h-4 w-4" /> Try again
           </Button>
-          <a
+          <Link
             href="/"
             className="inline-flex h-11 items-center rounded-xl border border-ink/15 px-4 text-[13px] font-medium text-ink/65 hover:border-ink/30 hover:text-ink"
           >
             Go home
-          </a>
+          </Link>
         </div>
         {error.digest ? (
           <p className="mt-4 font-mono text-[9px] text-ink/25">digest {error.digest}</p>

@@ -1,5 +1,4 @@
 import { ArrowUpRight, Check, Mail, ShieldCheck } from "lucide-react";
-import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ScoreDial } from "@/components/ui/score-dial";
 

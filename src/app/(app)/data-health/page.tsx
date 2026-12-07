@@ -19,7 +19,7 @@ import { Card, CardBody } from "@/components/ui/card";
 import { buttonStyles } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { formatDate, titleCase } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -82,13 +82,20 @@ export default async function DataHealthPage() {
       },
     }),
     prisma.emailCandidate.findMany({
-      select: { status: true, confidence: true, provider: true, checkedAt: true },
+      select: {
+        personId: true,
+        status: true,
+        confidence: true,
+        provider: true,
+        checkedAt: true,
+      },
     }),
     prisma.aiRun.count().catch(() => 0),
   ]);
 
   const statusCounts = counted(candidates.map((candidate) => candidate.status));
   const statusMap = new Map(statusCounts.map((item) => [item.value, item.count]));
+  const candidatesWithPattern = new Set(candidates.map((candidate) => candidate.personId)).size;
   const mxValid = statusMap.get("mx_valid") ?? 0;
   const verified = statusMap.get("verified") ?? 0;
   const invalid = statusMap.get("invalid") ?? 0;
@@ -161,7 +168,7 @@ export default async function DataHealthPage() {
     },
     {
       label: "Every founder has at least one email pattern",
-      pass: people.every((person) => candidates.length > 0),
+      pass: candidatesWithPattern >= people.length,
       detail: `${candidates.length} candidates total`,
     },
     {
