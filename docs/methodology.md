@@ -1,11 +1,14 @@
 # Coldstart — Methodology
 
 **A cold-emailing tool for the Indian startup ecosystem**
-Built by Krish Aggarwal · [Live demo](https://coldstart-demo.vercel.app) · [GitHub](https://github.com/powerxranger/coldstart)
+Built by Krish Aggarwal · [GitHub](https://github.com/powerxranger/coldstart) · [One-click deploy](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart)
 
-> This is the source text for the public Google Doc. Numbers below are measured from the
-> seeded graph on 7 December 2026. Vendor prices are public list prices read in December 2026,
-> before tax, and are cited only to explain the cost model.
+> **Hosted demo:** deploy this repo with the one-click Vercel import (no keys required), then
+> paste the resulting URL here. The local demo is identical. This document is the source text
+> for the public Google Doc.
+>
+> Numbers below are measured from the seeded graph on 7 December 2026. Vendor prices are public
+> list prices read in December 2026, before tax, and are cited only to explain the cost model.
 
 ---
 
@@ -115,8 +118,9 @@ without either, and a gap is more honest than a guess.
 change log. The graph is the moat, so provenance matters more than row count.
 
 **Compliance.** Public professional data only; robots.txt respected during research; no
-login-walled pages; no LinkedIn scraping; rate-limited fetches. The demo workspace is
-cookie-scoped and deletable. For a production version I would add a DPDP/GDPR deletion path
+login-walled pages; no LinkedIn scraping; rate-limited fetches. On the Postgres build the demo
+workspace is cookie-scoped and deletable; the keyless SQLite demo is shared and resets on a cold
+start. For a production version I would add a DPDP/GDPR deletion path
 and a suppression list before any real sending.
 
 ---

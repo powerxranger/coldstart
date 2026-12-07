@@ -12,9 +12,15 @@ true connection — then send a test to yourself and track the outreach.
 
 Built by **Krish Aggarwal** for the Proofr internship assignment.
 
-[Live demo](https://coldstart-demo.vercel.app) · [Methodology](docs/methodology.md) · [Loom walkthrough](docs/loom-script.md) · [GitHub](https://github.com/powerxranger/coldstart)
+[One-click deploy](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart) · [GitHub](https://github.com/powerxranger/coldstart) · [Methodology](docs/methodology.md) · [Loom walkthrough](docs/loom-script.md)
 
 </div>
+
+> **Hosted demo.** Click **One-click deploy**, authorize Vercel, and accept the defaults. No
+> environment variables or database are required for the demo: the seeded SQLite snapshot is
+> copied to `/tmp` on first request. Vercel gives you a URL in about two minutes. For durable
+> state and a private demo workspace per visitor, add a free Neon `DATABASE_URL` and set the
+> build command to `npm run build:prod`.
 
 > **Test mode by design.** Coldstart cannot email a founder. The only address it will deliver
 > to is the one configured in `TEST_RECIPIENT` (or, locally, an Ethereal sandbox inbox).
@@ -217,7 +223,7 @@ Copy `.env.example` to `.env` and fill only what you need.
 
 | Variable | Required | What it does |
 |---|---|---|
-| `DATABASE_URL` | Yes | `file:./dev.db` locally; a Postgres URL in production |
+| `DATABASE_URL` | Local / production | `file:./dev.db` locally; a Neon Postgres URL in production. The keyless Vercel demo falls back to a bundled SQLite snapshot. |
 | `OPENROUTER_API_KEY` | No | Enables AI CV extraction and connection rewrites |
 | `OPENROUTER_MODEL` | No | Preferred free model; falls back through three models |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | No | Brevo SMTP for real test sends |
@@ -231,26 +237,40 @@ emails, Ethereal test sends, and SQLite.
 
 ## Deploy to production (free)
 
+### Fast path: one-click Vercel demo, zero keys
+
+1. Open the [one-click import](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart).
+2. Authorize Vercel and accept the defaults. Do **not** add environment variables.
+3. Deploy. Vercel builds the repo and gives you a public URL.
+
+This path runs on a seeded SQLite snapshot copied to `/tmp` on the first request. It needs no
+database and no API key. The trade-off: state is per serverless instance and resets on a cold
+start, and all visitors share the same demo workspace. The dashboard says so in that mode.
+Test sends use Ethereal unless you add SMTP.
+
+### Durable path: Vercel + Neon, private demo clones
+
 1. Create a free **Neon** project and copy the pooled Postgres connection string.
-2. Create a **Vercel** project from this repo.
+2. Import this repo into Vercel.
 3. Set the environment variables above, with `DATABASE_URL` pointing at Neon and
    `TEST_RECIPIENT` set to your own inbox.
 4. Set the build command to `npm run build:prod` (it regenerates Prisma against the Postgres
    schema).
 5. Push the schema and seed once from your machine:
 
-   ```bash
+   ```powershell
    $env:DATABASE_URL="postgresql://..."
    npm run db:postgres:push
    npm run db:postgres:generate
    npm run db:seed
    ```
 
-6. Deploy. The first visit to `/api/demo` clones a private demo workspace for that browser.
+6. Deploy. The first visit to `/api/demo` clones a private demo workspace for that browser, so
+   evaluators do not see each other's edits.
 
-> The public demo link in this README is a **temporary Vercel deployment** with an ephemeral
-> SQLite snapshot. It is enough to review the flow; for durable multi-visitor data, connect
-> Neon as above. The repo is ready for that switch.
+> The repo intentionally does not commit a live URL, because Vercel requires the owner to
+> authorize the deployment. The one-click import above is the shortest path; paste the URL it
+> gives you into the Tally form and the methodology doc.
 
 ## Project layout
 
@@ -280,6 +300,7 @@ src/
     seed-data.ts         Dataset loading and demo seeding
 docs/
   methodology.md         The nine-section methodology (Google Doc source)
+  google-doc.md          Paste-ready instructions for publishing the Doc
   loom-script.md         A timed walkthrough script
   submission-checklist.md
 screenshots/             Desktop and mobile captures

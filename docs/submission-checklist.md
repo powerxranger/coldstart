@@ -7,13 +7,14 @@ Use this as the last pass before the Tally form. The assignment deadline is **Mo
 
 | Item | Where it lives | Status |
 |---|---|---|
-| Hosted tool | Vercel URL | [ ] |
-| GitHub repository | https://github.com/powerxranger/coldstart | [ ] |
+| Hosted tool | One-click import: https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart | [ ] |
+| GitHub repository | https://github.com/powerxranger/coldstart | [x] |
 | Methodology Google Doc | Public Doc, "Anyone with the link → Viewer" | [ ] |
 | Loom walkthrough | Loom share URL, public | [ ] |
 
-> The repo and methodology are ready. The hosted URL and Loom require the user's Vercel/Loom
-> accounts. Do not paste API keys or SMTP passwords into the Tally form.
+> The repo is live and the app is ready. Vercel now requires the owner to authorize deploys, so
+> the hosted URL needs one click from Krish's Vercel account. The import above needs no keys or
+> environment variables for the demo. Paste the resulting URL into the Tally form.
 
 ## 2. Accounts and keys (user action)
 
@@ -24,12 +25,14 @@ Use this as the last pass before the Tally form. The assignment deadline is **Mo
 - [ ] **Google** — create the public Doc from `docs/methodology.md`.
 - [ ] **Loom** — record from `docs/loom-script.md`.
 
-## 3. Deploy to Vercel + Neon
+## 3. Deploy to Vercel (fast path)
 
-1. Push the repo to GitHub (already prepared).
-2. In Vercel: **Add New → Project → Import** `powerxranger/coldstart`.
-3. Framework preset: Next.js. Build command: `npm run build:prod`.
-4. Environment variables:
+1. Open the one-click import: <https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart>.
+2. Authorize Vercel and accept the defaults. Do **not** add environment variables for the demo.
+3. Deploy. Copy the public URL into the Tally form and the methodology doc.
+4. Optional, for durable state and private demo clones: add a free Neon `DATABASE_URL`, set the
+   build command to `npm run build:prod`, and use these environment variables:
+
    - `DATABASE_URL` = Neon pooled Postgres URL
    - `TEST_RECIPIENT` = your own inbox (required before SMTP)
    - `SMTP_HOST` = `smtp-relay.brevo.com`
@@ -40,7 +43,8 @@ Use this as the last pass before the Tally form. The assignment deadline is **Mo
    - `OPENROUTER_API_KEY` = optional
    - `OPENROUTER_MODEL` = `google/gemma-4-31b-it:free`
    - `NEXT_PUBLIC_APP_URL` = `https://your-project.vercel.app`
-5. Locally, push the Postgres schema and seed once:
+
+5. For the Neon path, push the Postgres schema and seed once:
 
    ```powershell
    $env:DATABASE_URL="postgresql://..."
