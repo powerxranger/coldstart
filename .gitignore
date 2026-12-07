@@ -39,7 +39,6 @@ yarn-error.log*
 /prisma/dev.db-journal
 /prisma/demo.db-journal
 /data/outbox
-/public/screenshots/*.png
 
 # vercel
 .vercel
@@ -47,5 +46,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-.vercel

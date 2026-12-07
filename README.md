@@ -1,354 +1,157 @@
-<div align="center">
-
-<img src="screenshots/01-landing-hero.png" alt="Coldstart landing page" width="100%" />
-
 # Coldstart
 
-**Cold emails, without the cold start.**
-
 A cold-emailing tool for the Indian startup ecosystem. Upload a CV, get a ranked shortlist of
-founders worth writing to, read why each one surfaced, and draft a short email built on one
-true connection — then send a test to yourself and track the outreach.
+founders, see why each one surfaced, draft a short email built on one real connection, then send a
+test to yourself and track the outreach.
 
-Built by **Krish Aggarwal** for the Proofr internship assignment.
+Live demo: **https://coldstart-delta.vercel.app**
 
-[Live demo](https://coldstart-delta.vercel.app) · [GitHub](https://github.com/powerxranger/coldstart) · [Methodology](docs/methodology.md) · [Loom walkthrough](docs/loom-script.md)
+Built by Krish Aggarwal for the Proofr internship assignment.
 
-</div>
+![Dashboard](screenshots/03-dashboard.png)
 
-> **Live demo:** <https://coldstart-delta.vercel.app>. Open it, click **Explore the demo**, and you
-> get a seeded workspace with 55 startups, 107 founders, ranked matches, and editable drafts. No
-> login, no keys, no database setup. The keyless deployment runs on an ephemeral SQLite snapshot,
-> so edits are shared and reset on a cold start; the Neon-backed path documented below gives each
-> visitor a private workspace.
+## What it does
 
-> **Test mode by design.** Coldstart cannot email a founder. The only address it will deliver
-> to is the one configured in `TEST_RECIPIENT` (or, locally, an Ethereal sandbox inbox).
-> See [the send guard](#the-send-guard) for the exact checks.
+1. **Add a CV.** PDF, DOCX, TXT or Markdown. The parser pulls out education, roles, projects,
+   skills and interests; you review and fix every field before anything is scored.
+2. **Get a shortlist.** 55 Indian startups and 107 founders, ranked against your profile, with the
+   reasons and the score breakdown shown on each card.
+3. **Open a person.** Public bio, education, prior companies, startup snapshot, shared signals and
+   labelled email candidates.
+4. **Write the email.** A 90 to 130 word template filled from facts, with one optional AI
+   connection sentence. Everything is editable.
+5. **Send a test.** The only address the app will deliver to is your own, set in `TEST_RECIPIENT`.
+6. **Track it.** Draft, test sent, sent manually, replied or archived, plus an event log and a JSON
+   export.
+7. **Check the data.** `/data-health` shows coverage, source mix, MX results and the known gaps.
 
----
+## Why it is built this way
 
-## Why this exists
+The hard part of cold email is not sending. It is having a true reason to write.
 
-The brief asks for a working cold-emailing tool for Indian startups. The hard part is not
-sending email — it is earning the right to send one. An early-career builder does not need
-another 200-million-contact database. They need a small, trustworthy answer to three questions:
+So the graph is small and sourced rather than large and scraped. Every startup and founder row has
+a `sourceUrl` and a `lastVerifiedAt`. Missing data stays missing and is shown on the data health
+page, instead of being filled in with something plausible.
 
-1. **Who is worth writing to?**
-2. **Why me?**
-3. **What do I say that is true?**
+Matching is deterministic and readable. The score starts at 52 and adds points for shared campus
+(30), shared prior company (20), sector (14), skill overlap (12), text adjacency (about 10),
+hometown (8), city (4), language (4), decision-maker role (3) and stage fit (3). The total is
+scaled to a 50 to 98 range and stored with its full breakdown. A shared campus always beats a
+generic "we both like AI" overlap, which is why the demo's top three founders are all from DTU.
 
-Coldstart answers those three questions and stops. It does not auto-send, sequence, scrape
-LinkedIn, or pretend a guessed email is verified.
+The email is a template, not a generation. The model is allowed to rewrite one sentence, using
+only the matched signal and the profile. A validator rejects the sentence if it contains digits,
+is not first person, claims a meeting or a prior conversation, or drifts from the grounded facts.
+If the model is missing or fails, the deterministic sentence is used. No key is needed for the app
+to work.
 
-## The flow
-
-| Step | What happens | Where |
-|---|---|---|
-| 1. Add your CV | PDF, DOCX, TXT or Markdown. The parser extracts facts; the user reviews every field. | `/profile` |
-| 2. See the graph | 55 Indian startups and 107 founders, ranked against the profile with reasons and a score breakdown. | `/people` |
-| 3. Read a person | Public bio, education, prior companies, startup snapshot, shared signals, and labelled email candidates. | `/people/[slug]` |
-| 4. Write the email | A deterministic 90–130-word template plus one optional AI connection sentence, fully editable. | `/people/[slug]/compose` |
-| 5. Test send | A real email to your own inbox via Brevo, an Ethereal preview link, or a local outbox file. | Compose page |
-| 6. Track it | Draft → test sent → sent manually → replied / no reply / archived, with an event log and JSON export. | `/outreach` |
-| 7. Inspect the data | Coverage, sources, MX results, quality gates, and known gaps. | `/data-health` |
-
-### Screenshots
-
-| Dashboard | Ranked founders |
-|---|---|
-| ![Dashboard](screenshots/03-dashboard.png) | ![People](screenshots/04-people.png) |
-
-| Founder profile | Compose + test send |
-|---|---|
-| ![Person](screenshots/05-person.png) | ![Compose](screenshots/06-compose.png) |
-
-| Profile editor | Data health |
-|---|---|
-| ![Profile](screenshots/07-profile.png) | ![Data health](screenshots/09-data-health.png) |
-
-## What makes it different
-
-### 1. An owned, sourced India graph — not a global contact dump
-
-The seed contains **55 startups, 107 founders, 10 sectors and 9 cities**. Every startup and
-founder row carries a `sourceUrl`, `sourceName`, and `lastVerifiedAt`. The data was compiled
-from public company pages, Wikipedia company entries, Inc42, founder interviews, and public
-alumni material. No LinkedIn scraping, no purchased contact database, no login-walled pages.
-
-The **/data-health** page is the receipt: sector/city/stage mix, coverage bars, source mix,
-MX results, and a list of what the data is *not*.
-
-### 2. Explainable matching
-
-The ranker is deterministic and auditable. It starts at a base score of 52 and adds:
-
-| Signal | Max points | Why |
-|---|---:|---|
-| Same campus | 30 | The strongest cold-email reason in India |
-| Shared prior company | 20 | A real shared context |
-| Sector / sub-sector overlap | 14 | What the company works on |
-| Skill overlap | 12 | What the founder values |
-| Same hometown | 8 | Rare and human |
-| City fit | 4 | Practical for coffee / internships |
-| Shared language | 4 | A natural opener |
-| Decision-maker role | 3 | Founder / CTO / CEO |
-| Stage fit | 3 | The profile's target stage |
-| TF-IDF text adjacency | ~10 | Semantic overlap without an embedding bill |
-
-The raw points are scaled into a 50–98 score. Every match stores its full breakdown and up to
-four reason cards. A shared campus always beats a generic "AI is interesting" overlap — which
-is exactly why the demo's top three are DTU founders.
-
-### 3. One grounded AI sentence, not an AI essay
-
-The email is a template filled from structured facts: intro, proof point, why this company,
-one question, one opt-out, signature. The model is allowed to rewrite **only the connection
-sentence**, with the matched signal and the profile as its entire world.
-
-The generated sentence is rejected if it:
-
-- is outside 30–240 characters, or contains digits;
-- is not first-person;
-- claims a meeting, a prior collaboration, a post, a podcast, or a tweet;
-- is identical to the deterministic fallback.
-
-If the model is unavailable, rate-limited, or fails validation, the template sentence is used.
-The app never needs an API key to work. Every call and fallback is logged in `AiRun`.
-
-### 4. Email confidence is visible, not hidden
-
-Every candidate address is labelled:
-
-| Label | Meaning |
-|---|---|
-| `verified` | A paid provider says the inbox is deliverable |
-| `mx_valid` | The domain publishes a valid MX record — proves the domain, not the person |
-| `guessed` | A generated pattern that has not been DNS-checked |
-| `risky` | Catch-all domain, or a provider flagged it |
-| `invalid` | No MX record, or a provider says undeliverable |
-
-The current seed has **321 candidates, all `mx_valid`**, generated from public name/domain
-patterns and checked against DNS. **Zero provider credits were spent**, so no address claims
-to be `verified`. The methodology doc explains the paid path and cost per 1,000.
-
-### 5. Test-safe by construction
-
-This is not a disclaimer buried in a footer. It is enforced in the API.
+Email addresses are treated as guesses until proven otherwise. Every candidate is labelled
+`verified`, `mx_valid`, `guessed`, `risky` or `invalid`. The current seed has 321 candidates, all
+`mx_valid` against a real MX lookup, and none claimed as `verified`, because no paid verification
+provider was used. The methodology doc covers the paid path and the cost per 1,000.
 
 ## The send guard
 
-`POST /api/send-test` runs these checks before SMTP is reached:
+`POST /api/send-test` checks the recipient before SMTP is reached:
 
-1. **Known founder addresses are rejected.** If the recipient matches any `EmailCandidate`
-   for that person, return `403`.
-2. **The target company's domain is blocked.** If the recipient's domain equals the startup
-   domain, return `403`.
-3. **When `TEST_RECIPIENT` is set, it is an allowlist of one.** Any other address returns
-   `403`.
-4. **Real SMTP cannot run without an allowlist.** If SMTP is configured and
-   `TEST_RECIPIENT` is empty, return `400`.
+1. If `TEST_RECIPIENT` is set, the address must match it exactly.
+2. Any address belonging to the target founder is rejected with `403`.
+3. Any address on the target company's domain is rejected with `403`.
+4. If SMTP is configured but `TEST_RECIPIENT` is empty, real sending is refused.
 
-Every test subject is prefixed `[TEST]`, every send is logged as `test_sent` (not outreach),
-and the UI never autofills a founder address. The local fallback chain is:
+Test subjects are prefixed `[TEST]` and logged as `test_sent`, never as outreach. The transport
+chain is Brevo SMTP, then the Ethereal sandbox with a preview link, then a local outbox file.
 
-```
-Brevo SMTP (only with TEST_RECIPIENT)
-  → Ethereal sandbox (preview URL, no real delivery)
-    → local outbox JSON + HTML in public/outbox
-```
+## Running it locally
 
-## Stack
-
-| Layer | Choice |
-|---|---|
-| Framework | Next.js 16.5 (App Router), React 19.3, TypeScript |
-| Styling | Tailwind CSS 4, custom design system, Instrument Serif + Manrope + JetBrains Mono |
-| Data | Prisma 6.19 — SQLite locally, Postgres/Neon in production |
-| AI | OpenRouter free models: Gemma 4 31B → Nemotron 3 Ultra → Flint 1.1, with deterministic fallbacks |
-| CV parsing | `unpdf` (PDF), `mammoth` (DOCX), plus a hand-written heuristic parser |
-| Email | Nodemailer + Brevo SMTP; Ethereal and local-outbox fallbacks |
-| Validation | zod |
-| UI | lucide-react, sonner |
-| Hosting | Vercel Hobby (free) |
-
-### Architecture
-
-```mermaid
-flowchart LR
-  B[Browser] --> N[Next.js 16 on Vercel]
-  N --> S[Anonymous cookie session]
-  N --> P[Prisma]
-  P --> DB[(SQLite local / Postgres on Neon)]
-  N --> F[unpdf / mammoth]
-  N --> AI[OpenRouter free models]
-  N --> SMTP[Brevo SMTP / Ethereal / outbox]
-  N --> V[Email verification: syntax + MX + optional provider]
-```
-
-### Data model
-
-`User` (cookie-scoped profile and targets) · `Startup` · `Person` · `EmailCandidate` · `Match`
-· `EmailDraft` · `OutreachEvent` · `AiRun`.
-
-The local SQLite schema stores arrays and objects as JSON strings; the Postgres schema keeps
-the same shape so both databases behave identically.
-
-## Run it locally
-
-Requires Node 20+ and npm. No keys needed.
+Node 20 or newer. No keys required.
 
 ```bash
 git clone https://github.com/powerxranger/coldstart.git
 cd coldstart
 npm install
-npm run setup     # create .env, generate Prisma, push SQLite, seed 55 startups
-npm run dev       # http://localhost:3000
+npm run setup     # creates .env, pushes the SQLite schema, seeds the graph
+npm run dev
 ```
 
-`npm run setup` is safe to re-run. To reset the graph at any time:
+`npm run setup` is safe to re-run. Other useful scripts:
 
 ```bash
-npm run db:seed          # wipes user data and reseeds the demo
-npm run verify:emails    # re-checks MX for every domain
-npm run db:studio        # inspect the database
+npm run db:seed        # wipe user data and reseed the demo
+npm run verify:emails  # re-check MX for every company domain
+npm run db:studio      # browse the database
 ```
 
-A sample CV is included at [`public/sample-cv.txt`](public/sample-cv.txt) if you want to test
-the upload flow without using a real resume.
+There is a sample CV at `public/sample-cv.txt` if you want to try the upload flow.
 
-### Environment variables
+## Environment variables
 
-Copy `.env.example` to `.env` and fill only what you need.
+Copy `.env.example` to `.env`. Everything except `DATABASE_URL` is optional.
 
-| Variable | Required | What it does |
-|---|---|---|
-| `DATABASE_URL` | Local / production | `file:./dev.db` locally; a Neon Postgres URL in production. The keyless Vercel demo falls back to a bundled SQLite snapshot. |
-| `OPENROUTER_API_KEY` | No | Enables AI CV extraction and connection rewrites |
-| `OPENROUTER_MODEL` | No | Preferred free model; falls back through three models |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | No | Brevo SMTP for real test sends |
-| `SMTP_FROM` | No | From address for test sends |
-| `TEST_RECIPIENT` | No | Hard allowlist of one; **required** before real SMTP is enabled |
-| `MILLIONVERIFIER_API_KEY` | No | Optional per-address inbox verification |
-| `NEXT_PUBLIC_APP_URL` | No | Canonical URL used in metadata and OpenRouter headers |
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | `file:./dev.db` locally, a Postgres URL in production |
+| `OPENROUTER_API_KEY` | Enables AI CV extraction and connection rewrites |
+| `OPENROUTER_MODEL` | Preferred free model, with fallbacks |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Brevo SMTP for real test sends |
+| `SMTP_FROM` | From address for test sends |
+| `TEST_RECIPIENT` | The single address test sends may go to |
+| `MILLIONVERIFIER_API_KEY` | Optional per-address verification |
+| `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata |
 
-Without any optional keys the app is fully functional: heuristic CV parsing, template
-emails, Ethereal test sends, and SQLite.
+## Stack
 
-## Deploy to production (free)
+- Next.js 16.5 App Router, React 19, TypeScript, Tailwind CSS 4
+- Prisma 6 with SQLite locally and Postgres on Neon in production
+- OpenRouter free models for CV extraction and one-sentence rewrites, with deterministic fallbacks
+- unpdf and mammoth for files, Nodemailer for mail, Brevo or Ethereal for delivery
+- Vercel Hobby for hosting
 
-### Live deployment
-
-The app is already deployed at <https://coldstart-delta.vercel.app> on Vercel Hobby. It runs on a
-seeded SQLite snapshot with zero keys. To ship your own copy:
-
-1. Open the [one-click import](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart).
-2. Authorize Vercel and accept the defaults. Do **not** add environment variables.
-3. Deploy. Vercel builds the repo and gives you a public URL.
-
-This path runs on a seeded SQLite snapshot copied to `/tmp` on the first request. It needs no
-database and no API key. The trade-off: state is per serverless instance and resets on a cold
-start, and all visitors share the same demo workspace. The dashboard says so in that mode.
-Test sends use Ethereal unless you add SMTP.
-
-### Durable path: Vercel + Neon, private demo clones
-
-1. Create a free **Neon** project and copy the pooled Postgres connection string.
-2. Import this repo into Vercel.
-3. Set the environment variables above, with `DATABASE_URL` pointing at Neon and
-   `TEST_RECIPIENT` set to your own inbox.
-4. Set the build command to `npm run build:prod` (it regenerates Prisma against the Postgres
-   schema).
-5. Push the schema and seed once from your machine:
-
-   ```powershell
-   $env:DATABASE_URL="postgresql://..."
-   npm run db:postgres:push
-   npm run db:postgres:generate
-   npm run db:seed
-   ```
-
-6. Deploy. The first visit to `/api/demo` clones a private demo workspace for that browser, so
-   evaluators do not see each other's edits.
-
-## Project layout
+Eight models back the app: `User`, `Startup`, `Person`, `EmailCandidate`, `Match`, `EmailDraft`,
+`OutreachEvent` and `AiRun`. Sessions are anonymous httpOnly cookies, so there are no accounts or
+passwords. Arrays are stored as JSON strings so SQLite and Postgres behave the same way.
 
 ```
-data/                    Seven sourced JSON files: startups, founders, signals
-prisma/
-  schema.prisma          Local SQLite schema
-  schema.postgres.prisma Production Postgres schema
-  seed.ts                Idempotent seed + demo user, matches, drafts
-scripts/
-  setup.mjs              One-command local setup
-  verify-emails.ts       DNS MX verification for every domain
-  screenshots.mjs        Puppeteer screenshot capture
-src/
-  app/
-    page.tsx             Landing page
-    (app)/               Dashboard, people, profile, compose, outreach, data health, settings
-    api/                 session, demo, profile, upload, draft, connection, send-test,
-                         outreach, verify-email, export
-  components/            Design system, match cards, profile form, compose editor, outreach board
-  lib/
-    matching.ts          Deterministic ranker + reason cards + connection builder
-    email.ts             Template, grounded facts, HTML email
-    verification.ts      Syntax, MX, provider waterfall
-    ai.ts                OpenRouter chain, validation, AiRun logging
-    cv.ts                Heuristic CV extraction + AI merge
-    seed-data.ts         Dataset loading and demo seeding
-docs/
-  methodology.md         The nine-section methodology (canonical text)
-  methodology-google-doc.html  Styled copy-paste version for Google Docs
-  google-doc.md          Paste-ready instructions for publishing the Doc
-  loom-script.md         A timed walkthrough script
-  submission-checklist.md
-screenshots/             Desktop and mobile captures
+data/                  Sourced JSON: startups, founders, signals
+prisma/                Schemas, seed, and the demo snapshot
+scripts/               Setup, preview and email verification
+src/app/               Routes: landing, dashboard, people, profile, outreach, data health
+src/app/api/           session, demo, upload, profile, draft, connection, send-test, outreach
+src/components/        Design system, match cards, compose editor, outreach board
+src/lib/               Matching, email templates, verification, AI chain, CV parsing
+screenshots/           Captures used in this README
 ```
 
-## Quality checks
+## Deployment
 
-```bash
-npm run typecheck     # tsc --noEmit
-npm run lint          # eslint
-npm run build         # Next production build
-npm run verify:emails # DNS MX check for all 321 candidates
-```
+The live site runs on Vercel Hobby with no environment variables. A seeded SQLite snapshot is
+copied to `/tmp` on the first request, so there is nothing to provision. The trade-off is that
+state is per serverless instance, resets on a cold start, and all visitors share the same demo
+workspace. Test sends fall back to Ethereal until SMTP is added.
 
-The build in this repo passes with Next.js 16.5 and TypeScript strict mode. The send guard is
-covered by an end-to-end check: a request to a founder's candidate address and a request to
-the company domain both return `403`; a request to the test inbox returns `200` with an
-Ethereal preview URL.
+For a durable setup, point `DATABASE_URL` at a Neon Postgres database, run `npm run build:prod`
+against `prisma/schema.postgres.prisma`, and seed once from your machine. Each visitor then gets a
+private copy of the demo workspace.
 
 ## Known limitations
 
-- **55 startups, 107 founders.** Deliberately small and auditable. This is a proof of method,
-  not market coverage.
-- **Email ownership is unproven.** All 321 addresses are `mx_valid`, not `verified`. A paid
-  provider or SMTP RCB probe is the next step.
-- **Coverage gaps are visible.** Education is recorded for 61/107 founders, hometown for 8/107,
-  LinkedIn for 0/107. Missing data is shown as missing rather than invented.
-- **Rules + TF-IDF, not embeddings.** Explainable and cheap; less semantic than a learned
-  ranker.
-- **No inbox sync.** Replies are logged manually. Gmail/IMAP sync is the next engineering step.
-- **No auth, teams, sequences, scheduling, or bulk send.** Test-only is a product decision,
-  not an unfinished button.
-- **Free model rate limits.** The deterministic template is always available; the UI shows
-  when a fallback was used.
-- **Deliverability is not production-grade.** Real sending would need a separate domain,
-  SPF/DKIM/DMARC, warm-up, bounce suppression, and unsubscribe handling.
+- 55 startups and 107 founders. Enough to prove the method, not a market.
+- All 321 email candidates are `mx_valid`, not `verified`. Ownership is unproven.
+- Education is recorded for 61 of 107 founders, hometown for 8, LinkedIn for none. Thin public
+  data means weaker matches for those founders.
+- Ranking is rules plus TF-IDF, not embeddings or a learned ranker.
+- There is no inbox sync. Replies are logged manually.
+- The free LLM tier can rate limit. The deterministic template always still works.
+- Real deliverability would need its own domain, warm-up and SPF/DKIM/DMARC. The assignment
+  forbids real sends, so none of that was built.
 
-The methodology doc expands on each trade-off and what I would build next.
+## Methodology
 
-## Documentation
-
-- [Methodology](docs/methodology.md) — approach, data sourcing, email finding, matching,
-  tools, architecture, costs, limitations, beyond the product.
-- [Loom script](docs/loom-script.md) — a 3-minute walkthrough with exact clicks.
-- [Submission checklist](docs/submission-checklist.md) — links, accounts, and pre-submit QA.
+The written methodology, including data sourcing, the email-finding method, costs and trade-offs,
+is here: **https://docs.google.com/document/d/1NPXLUvE9cQij4PcRiFYs4hrjQciCCCVFMJh9AyDtayk/edit?usp=sharing**
 
 ## Credits
 
-Design and build by Krish Aggarwal. Fonts: Instrument Serif, Manrope, JetBrains Mono (Google
-Fonts). Data compiled from public sources listed per row in `data/`. No founder was contacted
-in the making of this project.
+Design and code by Krish Aggarwal. Fonts are Instrument Serif, Manrope and JetBrains Mono from
+Google Fonts. Startup and founder facts come from the public pages listed per row in `data/`. No
+founder was contacted while building this.
