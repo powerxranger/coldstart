@@ -237,7 +237,10 @@ emails, Ethereal test sends, and SQLite.
 
 ## Deploy to production (free)
 
-### Fast path: one-click Vercel demo, zero keys
+### Live deployment
+
+The app is already deployed at <https://coldstart-delta.vercel.app> on Vercel Hobby. It runs on a
+seeded SQLite snapshot with zero keys. To ship your own copy:
 
 1. Open the [one-click import](https://vercel.com/new/clone?repository-url=https://github.com/powerxranger/coldstart).
 2. Authorize Vercel and accept the defaults. Do **not** add environment variables.
@@ -267,10 +270,6 @@ Test sends use Ethereal unless you add SMTP.
 
 6. Deploy. The first visit to `/api/demo` clones a private demo workspace for that browser, so
    evaluators do not see each other's edits.
-
-> The repo intentionally does not commit a live URL, because Vercel requires the owner to
-> authorize the deployment. The one-click import above is the shortest path; paste the URL it
-> gives you into the Tally form and the methodology doc.
 
 ## Project layout
 
