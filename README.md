@@ -124,14 +124,24 @@ screenshots/           Captures used in this README
 
 ## Deployment
 
-The live site runs on Vercel Hobby with no environment variables. A seeded SQLite snapshot is
-copied to `/tmp` on the first request, so there is nothing to provision. The trade-off is that
-state is per serverless instance, resets on a cold start, and all visitors share the same demo
-workspace. Test sends fall back to Ethereal until SMTP is added.
+Production runs on Vercel Hobby with **Neon Postgres** (free tier). `DATABASE_URL` holds the
+pooled connection string, and the build picks the Postgres schema automatically whenever that
+variable starts with `postgres`. Each visitor gets a private copy of the demo workspace, so edits
+and test sends do not leak between reviewers.
 
-For a durable setup, point `DATABASE_URL` at a Neon Postgres database, run `npm run build:prod`
-against `prisma/schema.postgres.prisma`, and seed once from your machine. Each visitor then gets a
-private copy of the demo workspace.
+The database is seeded once, outside the build, so deploys never overwrite live data. To recreate
+it:
+
+```bash
+$env:DATABASE_URL="postgresql://...@...neon.tech/neondb?sslmode=require"
+npm run db:postgres:generate
+npx prisma db push --schema=prisma/schema.postgres.prisma
+npm run db:seed
+```
+
+If `DATABASE_URL` is missing, the app still boots on a bundled SQLite snapshot copied to `/tmp`.
+That fallback is enough to browse the demo but writes do not survive a cold start, so it is only
+there to keep a fork runnable without provisioning anything.
 
 ## Known limitations
 

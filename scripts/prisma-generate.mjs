@@ -1,9 +1,13 @@
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 
-const schema = process.argv.includes("--postgres")
-  ? "prisma/schema.postgres.prisma"
-  : "prisma/schema.prisma";
+// Local development runs on SQLite, production on Postgres. Pick the schema
+// from the connection string so the same build command works in both places.
+const databaseUrl = process.env.DATABASE_URL ?? "";
+const schema =
+  process.argv.includes("--postgres") || databaseUrl.startsWith("postgres")
+    ? "prisma/schema.postgres.prisma"
+    : "prisma/schema.prisma";
 
 // The client can be generated without a database, but Prisma still expects the
 // env var referenced by the schema to exist. Production supplies a Postgres URL;
